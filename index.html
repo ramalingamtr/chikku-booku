@@ -5,37 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chikku Booku: The 20-Minute Reading Pact (2025–2026)</title>
 
-  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <!-- Google Fonts: Fraunces (Display Serif) & Inter (Clean Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            parchment: '#FAF7F2',
-            'parchment-deep': '#F3EEE5',
+            cream: '#FAF7F2',
+            'cream-deep': '#F1ECE3',
             ink: '#1C1917',
             'ink-soft': '#44403C',
             'ink-muted': '#78716C',
-            terracotta: '#C2410C',
-            'terracotta-soft': '#FFEDD5',
-            forest: '#166534',
-            'forest-soft': '#DCFCE7',
-            ambermuted: '#B45309',
+            forest: '#1B4332',
+            'forest-soft': '#E6F2EC',
+            amberwarm: '#B45309',
             'amber-soft': '#FEF3C7',
-            borderwarm: '#E7E0D6',
+            terracotta: '#B91C1C',
+            'terracotta-soft': '#FEE2E2',
+            borderwarm: '#E5DDD0',
           },
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
             sans: ['"Inter"', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
@@ -48,15 +45,14 @@
   </script>
 
   <style>
-    /* Subtle tactile paper-grain texture & radial warmth */
     body {
       background-color: #FAF7F2;
       color: #1C1917;
       font-family: 'Inter', system-ui, sans-serif;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(194, 65, 12, 0.045) 0%, transparent 40%),
-        radial-gradient(circle at 85% 25%, rgba(22, 101, 52, 0.035) 0%, transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(180, 83, 9, 0.04) 0%, transparent 45%);
+        radial-gradient(circle at 12% 8%, rgba(180, 83, 9, 0.055) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(27, 67, 50, 0.05) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(185, 28, 28, 0.035) 0%, transparent 45%);
       overflow-x: hidden;
     }
 
@@ -66,55 +62,18 @@
       inset: 0;
       pointer-events: none;
       z-index: 50;
-      opacity: 0.025;
+      opacity: 0.02;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Editorial Card Hover Lift */
     .book-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
     }
     .book-card:hover {
       transform: translateY(-4px);
-      border-color: #D6CBC0;
+      border-color: #CFC3B0;
     }
 
-    /* Modal transitions */
-    .modal-backdrop {
-      transition: opacity 0.25s ease;
-    }
-    .modal-panel {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    }
-
-    /* Fade-in reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F3EEE5;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D6CBC0;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #B8ABA0;
-    }
-
-    /* Line clamp for review teaser */
     .clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -122,178 +81,170 @@
       overflow: hidden;
     }
 
-    /* Book cover & author portrait styling */
-    .book-cover-frame {
-      box-shadow: -2px 2px 6px rgba(28, 25, 23, 0.14), inset 2px 0 3px rgba(255, 255, 255, 0.35);
+    .chart-bar {
+      transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, transform 0.2s ease;
     }
-    .author-avatar-img {
-      object-fit: cover;
-      object-position: top center;
+    .chart-col:hover .chart-bar {
+      transform: scaleX(1.06);
+      filter: brightness(1.07);
+    }
+
+    .modal-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .modal-panel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1ECE3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D2C6B4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8AA96;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-terracotta/15 selection:text-ink">
+<body class="antialiased selection:bg-amberwarm/15 selection:text-ink">
 
-  <!-- Minimal Editorial Top Bar -->
-  <header class="sticky top-0 z-30 bg-parchment/85 backdrop-blur-md border-b border-borderwarm/80">
+  <!-- Sticky Editorial Navigation -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-borderwarm/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <a href="#top" class="flex items-center gap-2.5 group">
-        <span class="w-2.5 h-2.5 rounded-full bg-terracotta group-hover:scale-110 transition-transform"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-forest group-hover:scale-110 transition-transform"></span>
         <span class="font-serif font-semibold text-lg tracking-tight text-ink">Chikku Booku</span>
         <span class="hidden sm:inline-block text-xs text-ink-muted border-l border-borderwarm pl-2.5 ml-0.5">2025–2026 Reading Journal</span>
       </a>
       <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium text-ink-soft">
-        <a href="#momentum" class="hover:text-terracotta transition-colors">Momentum</a>
-        <a href="#library" class="hover:text-terracotta transition-colors">Library</a>
-        <a href="#takeaways" class="hover:text-terracotta transition-colors">Takeaways</a>
+        <a href="#bookshelf" class="hover:text-forest transition-colors">Bookshelf</a>
+        <a href="#highlights" class="hover:text-forest transition-colors">Highlights</a>
+        <a href="#consistency" class="hover:text-forest transition-colors">Consistency</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- 1. HERO SECTION -->
-    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-12 sm:pb-16">
+    <!-- SECTION 1: HERO HEADER & TOP 5 KPI CARDS -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12">
       <div class="max-w-3xl mx-auto text-center">
-        <!-- Eyebrow Pill -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-borderwarm shadow-sm text-xs font-medium tracking-wide text-ink-soft mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-borderwarm shadow-xs text-xs font-medium tracking-wide text-forest mb-5">
           <span class="w-1.5 h-1.5 rounded-full bg-forest"></span>
-          June 16, 2025 — December 28, 2026
+          Chikku Booku • Daily 20-Minute Reading Pact
         </div>
 
-        <!-- Headline -->
-        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-ink leading-[1.06] mb-5">
-          Chikku Booku
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-ink leading-[1.08] mb-4">
+          Chikku Booku: The 20-Minute Reading Pact
         </h1>
-        <p class="font-serif italic text-lg sm:text-xl text-terracotta mb-4">
-          The 20-Minute Reading Pact
+
+        <p class="text-sm sm:text-base md:text-lg text-ink-soft leading-relaxed max-w-2xl mx-auto font-normal">
+          A candid, data-driven archive of 398 reading days, 33 books explored, and 15 books finished between June 16, 2025 and December 28, 2026.
         </p>
 
-        <!-- Subtitle -->
-        <p class="text-base sm:text-lg text-ink-soft leading-relaxed max-w-2xl mx-auto font-light">
-          A candid log of every book read, paused, or discarded since making a pact to read 20 minutes a day.
-        </p>
-
-        <!-- Decorative Divider -->
-        <div class="mt-9 flex items-center justify-center gap-3 text-borderwarm">
+        <div class="mt-7 flex items-center justify-center gap-3 text-borderwarm">
           <span class="h-px w-12 bg-borderwarm"></span>
-          <svg class="w-4 h-4 text-terracotta/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <svg class="w-4 h-4 text-amberwarm/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
           </svg>
           <span class="h-px w-12 bg-borderwarm"></span>
         </div>
       </div>
 
-      <!-- Animated KPI Strip (5 Cards) -->
-      <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5 reveal visible">
+      <!-- Top 5 KPI Cards (Unchanged Metrics & Design) -->
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
         <!-- KPI 1 -->
-        <div class="bg-white/90 rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
           <span class="text-[11px] uppercase tracking-wider font-semibold text-ink-muted">Reading Days</span>
           <div class="mt-3">
-            <span class="font-serif text-3xl sm:text-4xl font-bold text-ink kpi-num" data-target="398" data-decimals="0">0</span>
+            <span class="font-serif text-3xl sm:text-4xl font-bold text-ink">398</span>
             <p class="text-xs text-ink-muted mt-1.5 leading-snug">70.9% consistency across 561 calendar days</p>
           </div>
         </div>
 
         <!-- KPI 2 -->
-        <div class="bg-white/90 rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
           <span class="text-[11px] uppercase tracking-wider font-semibold text-ink-muted">Hours Logged</span>
           <div class="mt-3">
-            <span class="font-serif text-3xl sm:text-4xl font-bold text-ink kpi-num" data-target="132.7" data-decimals="1">0</span>
-            <p class="text-xs text-ink-muted mt-1.5 leading-snug">at ~20 mins / day</p>
+            <div class="flex items-baseline gap-1">
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-ink">132.7</span>
+              <span class="font-serif text-base font-medium text-ink-soft">hrs</span>
+            </div>
+            <p class="text-xs text-ink-muted mt-1.5 leading-snug">at ~20 minutes per reading session</p>
           </div>
         </div>
 
         <!-- KPI 3 -->
-        <div class="bg-white/90 rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
           <span class="text-[11px] uppercase tracking-wider font-semibold text-ink-muted">Books Explored</span>
           <div class="mt-3">
-            <span class="font-serif text-3xl sm:text-4xl font-bold text-ink kpi-num" data-target="33" data-decimals="0">0</span>
-            <p class="text-xs text-ink-muted mt-1.5 leading-snug">Across business, AI, psychology & life</p>
+            <span class="font-serif text-3xl sm:text-4xl font-bold text-ink">33</span>
+            <p class="text-xs text-ink-muted mt-1.5 leading-snug">across AI, psychology, strategy &amp; business</p>
           </div>
         </div>
 
         <!-- KPI 4 -->
-        <div class="bg-white/90 rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
+        <div class="bg-white rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
           <span class="text-[11px] uppercase tracking-wider font-semibold text-forest">Books Completed</span>
           <div class="mt-3">
-            <span class="font-serif text-3xl sm:text-4xl font-bold text-forest kpi-num" data-target="15" data-decimals="0">0</span>
-            <p class="text-xs text-ink-muted mt-1.5 leading-snug">45.5% completion rate</p>
+            <span class="font-serif text-3xl sm:text-4xl font-bold text-forest">15</span>
+            <p class="text-xs text-ink-muted mt-1.5 leading-snug">18 intentionally paused or discarded</p>
           </div>
         </div>
 
         <!-- KPI 5 -->
-        <div class="col-span-2 sm:col-span-1 bg-white/90 rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
-          <span class="text-[11px] uppercase tracking-wider font-semibold text-terracotta">Longest Streak</span>
+        <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl border border-borderwarm p-5 shadow-editorial flex flex-col justify-between">
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-amberwarm">Longest Streak</span>
           <div class="mt-3">
-            <div class="flex items-baseline gap-1">
-              <span class="font-serif text-3xl sm:text-4xl font-bold text-terracotta kpi-num" data-target="58" data-decimals="0">0</span>
-              <span class="font-serif text-lg font-medium text-terracotta">days</span>
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-amberwarm">58</span>
+              <span class="font-serif text-base font-medium text-amberwarm">days</span>
             </div>
-            <p class="text-xs text-ink-muted mt-1.5 leading-snug">Jun 16 – Aug 12, 2025</p>
+            <p class="text-xs text-ink-muted mt-1.5 leading-snug">Jun 16 – Aug 12, 2025 unbroken run</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. MONTHLY MOMENTUM CHART -->
-    <section id="momentum" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 reveal">
-      <div class="bg-white/95 rounded-3xl border border-borderwarm shadow-editorial p-6 sm:p-9">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1.5">Consistency Over Time</p>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Monthly Reading Momentum</h2>
-            <p class="text-sm text-ink-muted mt-1">Reading days logged each month from June 2025 through December 2026.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 text-xs">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-soft text-forest font-medium border border-forest/15">
-              <span class="w-2.5 h-2.5 rounded-sm bg-forest"></span>
-              Perfect 31/31 Months (Jul '25 &amp; Jul '26)
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-parchment-deep text-ink-soft font-medium border border-borderwarm">
-              <span class="w-2.5 h-2.5 rounded-sm bg-terracotta/80"></span>
-              Active Reading Days
-            </span>
-          </div>
-        </div>
-
-        <!-- Responsive Chart Container -->
-        <div class="relative w-full h-[300px] sm:h-[360px]">
-          <canvas id="momentumChart" aria-label="Monthly reading days bar chart"></canvas>
-        </div>
-
-        <div class="mt-6 pt-5 border-t border-borderwarm/70 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
-          <span>Peak Months: <strong class="text-forest">July 2025 (31 days)</strong> &amp; <strong class="text-forest">July 2026 (31 days)</strong></span>
-          <span>19 months tracked • Average ~20.9 reading days / month</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. INTERACTIVE BOOKSHELF / LIBRARY EXPLORER -->
-    <section id="library" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 reveal">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <!-- SECTION 2: COMPLETE ARCHIVE — BOOKSHELF EXPLORER (MOVED IMMEDIATELY BELOW TOP 5 CARDS) -->
+    <section id="bookshelf" class="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1.5">The Complete Archive</p>
+          <p class="text-xs font-semibold uppercase tracking-widest text-forest mb-1.5">Complete Archive</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Bookshelf Explorer</h2>
-          <p class="text-sm sm:text-base text-ink-muted mt-1.5">Click any index card to open the full candid reading note.</p>
+          <p class="text-sm sm:text-base text-ink-muted mt-1">
+            Each card features the verified book cover and author portrait. Click any card for the full candid review note.
+          </p>
         </div>
-        <p id="resultCount" class="text-xs font-medium text-ink-muted bg-white/80 border border-borderwarm px-3.5 py-1.5 rounded-full self-start md:self-auto">
+        <p id="resultCount" class="text-xs font-medium text-ink-muted bg-white border border-borderwarm px-3.5 py-1.5 rounded-full self-start md:self-auto">
           Showing 33 of 33 books
         </p>
       </div>
 
-      <!-- Filter, Search & Sort Controls -->
-      <div class="bg-white/90 rounded-2xl border border-borderwarm p-4 sm:p-5 shadow-editorial mb-8">
+      <!-- Filter Pills, Search & Sort Bar -->
+      <div class="bg-white rounded-2xl border border-borderwarm p-4 sm:p-5 shadow-editorial mb-8">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <!-- Filter Pills -->
+          <!-- Status Filter Pills -->
           <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter books by status">
-            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-ink text-parchment shadow-sm">
-              All (33)
+            <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-ink text-cream shadow-xs">
+              All 33
             </button>
-            <button data-filter="completed" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-parchment-deep text-ink-soft hover:bg-borderwarm/70">
-              Completed (15)
+            <button data-filter="completed" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-deep text-ink-soft hover:bg-borderwarm/70">
+              Completed 15
             </button>
-            <button data-filter="other" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-parchment-deep text-ink-soft hover:bg-borderwarm/70">
-              Paused / Discarded (18)
+            <button data-filter="paused" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-deep text-ink-soft hover:bg-borderwarm/70">
+              Paused 8
+            </button>
+            <button data-filter="discarded" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-deep text-ink-soft hover:bg-borderwarm/70">
+              Discarded / Stopped 8
+            </button>
+            <button data-filter="sampled" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all bg-cream-deep text-ink-soft hover:bg-borderwarm/70">
+              Sampled / Reading 2
             </button>
           </div>
 
@@ -306,8 +257,8 @@
               <input
                 id="searchInput"
                 type="text"
-                placeholder="Search title, author, notes..."
-                class="w-full pl-10 pr-4 py-2 rounded-xl bg-parchment border border-borderwarm text-sm text-ink placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta/50 transition-all"
+                placeholder="Search title, author, or note..."
+                class="w-full pl-10 pr-4 py-2 rounded-xl bg-cream border border-borderwarm text-sm text-ink placeholder:text-ink-muted/75 focus:outline-none focus:ring-2 focus:ring-forest/25 focus:border-forest/45 transition-all"
               />
             </div>
 
@@ -315,10 +266,11 @@
               <label for="sortSelect" class="text-xs font-medium text-ink-muted whitespace-nowrap">Sort by</label>
               <select
                 id="sortSelect"
-                class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-parchment border border-borderwarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta/50 cursor-pointer"
+                class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-cream border border-borderwarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25 focus:border-forest/45 cursor-pointer"
               >
-                <option value="chrono">Chronological</option>
-                <option value="days">Most Days Read</option>
+                <option value="chrono-first">Chronological First</option>
+                <option value="chrono-latest">Chronological Latest</option>
+                <option value="days">Most Days Spent</option>
                 <option value="title">Title A–Z</option>
               </select>
             </div>
@@ -326,175 +278,264 @@
         </div>
       </div>
 
-      <!-- Cards Grid -->
-      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Populated dynamically via JS -->
-      </div>
+      <!-- 33 Book Cards Grid -->
+      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
       <!-- Empty State -->
-      <div id="emptyState" class="hidden text-center py-16 bg-white/60 rounded-2xl border border-dashed border-borderwarm">
+      <div id="emptyState" class="hidden text-center py-16 bg-white/80 rounded-2xl border border-dashed border-borderwarm">
         <p class="font-serif text-xl text-ink mb-1">No books match your search.</p>
-        <p class="text-sm text-ink-muted mb-4">Try clearing your search term or switching the status filter.</p>
-        <button id="resetFiltersBtn" class="px-4 py-2 rounded-full bg-terracotta text-white text-xs font-medium hover:bg-terracotta/90 transition-colors">
+        <p class="text-sm text-ink-muted mb-4">Try clearing your search query or switching the status filter.</p>
+        <button id="resetFiltersBtn" class="px-4 py-2 rounded-full bg-forest text-white text-xs font-medium hover:bg-forest/90 transition-colors">
           Reset Filters
         </button>
       </div>
     </section>
 
-    <!-- 4. FEATURED QUOTES / CANDID TAKEAWAYS SPOTLIGHT -->
-    <section id="takeaways" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 reveal">
+    <!-- SECTION 3: FEATURED HIGHLIGHTS & CANDID REFLECTIONS -->
+    <section id="highlights" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <p class="text-xs font-semibold uppercase tracking-widest text-terracotta mb-1.5">Marginalia &amp; Highlights</p>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Candid Takeaways</h2>
-        <p class="text-sm sm:text-base text-ink-muted mt-2">Four memorable moments and lines that stayed long after the 20-minute timer ended.</p>
+        <p class="text-xs font-semibold uppercase tracking-widest text-amberwarm mb-1.5">Marginalia &amp; Standouts</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Featured Highlights &amp; Candid Reflections</h2>
+        <p class="text-sm sm:text-base text-ink-muted mt-2">
+          Memorable takeaways and honest notes from finished reads that lingered well beyond the daily 20-minute timer.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Quote 1 -->
-        <article class="bg-white/95 rounded-2xl border border-borderwarm p-7 sm:p-8 shadow-editorial relative overflow-hidden">
-          <span class="font-serif text-7xl text-terracotta/15 leading-none absolute top-3 left-5 select-none">“</span>
-          <blockquote class="relative font-serif italic text-xl sm:text-2xl text-ink leading-snug mb-6 pt-3">
-            You don't rise to the occasion, you fall to your highest levels of preparation.
-          </blockquote>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Highlight 1 -->
+        <article class="bg-white rounded-2xl border border-borderwarm p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-6xl text-forest/20 leading-none block mb-1 select-none">“</span>
+            <blockquote class="font-serif italic text-lg text-ink leading-snug mb-6">
+              You don't rise to the occasion, you fall to your highest levels of preparation. Took 10+ notes and used "What does it take to be successful here?" effectively in interviews.
+            </blockquote>
+          </div>
           <footer class="flex items-center justify-between border-t border-borderwarm/70 pt-4">
             <div>
               <p class="font-serif font-semibold text-ink text-sm">Never Split the Difference</p>
-              <p class="text-xs text-ink-muted">Chris Voss • 23 reading days</p>
+              <p class="text-xs text-ink-muted">Chris Voss · 23 days</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
           </footer>
         </article>
 
-        <!-- Quote 2 -->
-        <article class="bg-white/95 rounded-2xl border border-borderwarm p-7 sm:p-8 shadow-editorial relative overflow-hidden">
-          <span class="font-serif text-7xl text-terracotta/15 leading-none absolute top-3 left-5 select-none">“</span>
-          <blockquote class="relative font-serif italic text-xl sm:text-2xl text-ink leading-snug mb-6 pt-3">
-            Happiness depends on the frequency of positive emotions, not on intensity.
-          </blockquote>
+        <!-- Highlight 2 -->
+        <article class="bg-white rounded-2xl border border-borderwarm p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-6xl text-forest/20 leading-none block mb-1 select-none">“</span>
+            <blockquote class="font-serif italic text-lg text-ink leading-snug mb-6">
+              Happiness depends on the frequency of positive emotions, not on intensity. Very good book with lots of takeaways and great ideas for work.
+            </blockquote>
+          </div>
           <footer class="flex items-center justify-between border-t border-borderwarm/70 pt-4">
             <div>
               <p class="font-serif font-semibold text-ink text-sm">Think Again</p>
-              <p class="text-xs text-ink-muted">Adam Grant • 18 reading days</p>
+              <p class="text-xs text-ink-muted">Adam Grant · 18 days</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
           </footer>
         </article>
 
-        <!-- Quote 3 -->
-        <article class="bg-white/95 rounded-2xl border border-borderwarm p-7 sm:p-8 shadow-editorial relative overflow-hidden">
-          <span class="font-serif text-7xl text-terracotta/15 leading-none absolute top-3 left-5 select-none">“</span>
-          <blockquote class="relative font-serif italic text-xl sm:text-2xl text-ink leading-snug mb-6 pt-3">
-            Don't set linear goals—repeat an action for a set period of time.
-          </blockquote>
+        <!-- Highlight 3 -->
+        <article class="bg-white rounded-2xl border border-borderwarm p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-6xl text-forest/20 leading-none block mb-1 select-none">“</span>
+            <blockquote class="font-serif italic text-lg text-ink leading-snug mb-6">
+              Avoid rigid linear goals; instead, commit to repeating an action for a set period of time. A fitting finale for 2026.
+            </blockquote>
+          </div>
           <footer class="flex items-center justify-between border-t border-borderwarm/70 pt-4">
             <div>
               <p class="font-serif font-semibold text-ink text-sm">Tiny Experiments</p>
-              <p class="text-xs text-ink-muted">Anne-Laure Le Cunff • 24 reading days</p>
+              <p class="text-xs text-ink-muted">Anne-Laure Le Cunff · 24 days</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
           </footer>
         </article>
 
-        <!-- Quote 4 -->
-        <article class="bg-white/95 rounded-2xl border border-borderwarm p-7 sm:p-8 shadow-editorial relative overflow-hidden">
-          <span class="font-serif text-7xl text-terracotta/15 leading-none absolute top-3 left-5 select-none">“</span>
-          <blockquote class="relative font-serif italic text-xl sm:text-2xl text-ink leading-snug mb-6 pt-3">
-            Read sitting on a bean bag in the master bedroom—a great experience.
-          </blockquote>
+        <!-- Highlight 4 -->
+        <article class="bg-white rounded-2xl border border-borderwarm p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-6xl text-forest/20 leading-none block mb-1 select-none">“</span>
+            <blockquote class="font-serif italic text-lg text-ink leading-snug mb-6">
+              Good, easy read with practical examples and lots of highlights. Enjoyed reading this on the bean bag in the master bedroom.
+            </blockquote>
+          </div>
           <footer class="flex items-center justify-between border-t border-borderwarm/70 pt-4">
             <div>
-              <p class="font-serif font-semibold text-ink text-sm">The Power of Moments</p>
-              <p class="text-xs text-ink-muted">Chip &amp; Dan Heath • 21 reading days</p>
+              <p class="font-serif font-semibold text-ink text-sm">The Power Of Moments</p>
+              <p class="text-xs text-ink-muted">Chip Heath &amp; Dan Heath · 21 days</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
+          </footer>
+        </article>
+
+        <!-- Highlight 5 -->
+        <article class="bg-white rounded-2xl border border-borderwarm p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-6xl text-forest/20 leading-none block mb-1 select-none">“</span>
+            <blockquote class="font-serif italic text-lg text-ink leading-snug mb-6">
+              Loved that each section is 1–3 pages. Plenty of real-life examples plus references to the Bhagavad Gita and scriptures.
+            </blockquote>
+          </div>
+          <footer class="flex items-center justify-between border-t border-borderwarm/70 pt-4">
+            <div>
+              <p class="font-serif font-semibold text-ink text-sm">Think Like A Monk</p>
+              <p class="text-xs text-ink-muted">Jay Shetty · 25 days</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
+          </footer>
+        </article>
+
+        <!-- Highlight 6 -->
+        <article class="bg-white rounded-2xl border border-borderwarm p-7 shadow-editorial flex flex-col justify-between">
+          <div>
+            <span class="font-serif text-6xl text-forest/20 leading-none block mb-1 select-none">“</span>
+            <blockquote class="font-serif italic text-lg text-ink leading-snug mb-6">
+              Six chapters—Glass, Cold, Sound, Clean, Time &amp; Light—exploring how everyday inventions reshaped history. Fun to read.
+            </blockquote>
+          </div>
+          <footer class="flex items-center justify-between border-t border-borderwarm/70 pt-4">
+            <div>
+              <p class="font-serif font-semibold text-ink text-sm">How We Got To Now</p>
+              <p class="text-xs text-ink-muted">Steven Johnson · 22 days</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-forest-soft text-forest text-[11px] font-semibold">Completed</span>
           </footer>
         </article>
       </div>
     </section>
+
+    <!-- SECTION 4: CONSISTENCY OVER TIME (MOVED TO THE BOTTOM OF THE PAGE) -->
+    <section id="consistency" class="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-16 sm:pb-20">
+      <div class="bg-white rounded-3xl border border-borderwarm shadow-editorial p-6 sm:p-9">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-forest mb-1.5">Consistency Over Time</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Monthly Reading Days (Jun 2025 – Dec 2026)</h2>
+            <p class="text-sm text-ink-muted mt-1">
+              Every month tracked across 19 months, spotlighting two undefeated 31/31-day streaks in July 2025 and July 2026.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-soft text-forest font-medium border border-forest/20">
+              <span class="w-2.5 h-2.5 rounded-xs bg-forest"></span>
+              Perfect 31/31 Months (Jul '25 &amp; Jul '26)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-soft text-amberwarm font-medium border border-amberwarm/20">
+              <span class="w-2.5 h-2.5 rounded-xs bg-amberwarm"></span>
+              Monthly Reading Days
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Responsive Bar Chart -->
+        <div class="overflow-x-auto pb-2">
+          <div class="min-w-[680px]">
+            <div id="momentumChartContainer" class="relative h-64 sm:h-72 flex items-end gap-2 sm:gap-3 pt-10 pb-2 px-2 border-b border-borderwarm">
+              <!-- Horizontal reference lines -->
+              <div class="absolute inset-x-0 top-10 border-t border-dashed border-borderwarm/80 pointer-events-none flex justify-end">
+                <span class="text-[10px] text-ink-muted -mt-4 pr-1">31 days</span>
+              </div>
+              <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-borderwarm/80 pointer-events-none flex justify-end">
+                <span class="text-[10px] text-ink-muted -mt-4 pr-1">16 days</span>
+              </div>
+              <!-- Bars populated via JS -->
+            </div>
+            <div id="momentumLabelsContainer" class="flex items-center gap-2 sm:gap-3 pt-2.5 px-2">
+              <!-- Labels populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-borderwarm/70 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
+          <span>Undefeated Months: <strong class="text-forest">July 2025 (31/31 days)</strong> &amp; <strong class="text-forest">July 2026 (31/31 days)</strong></span>
+          <span>398 total reading days · 20.9 average reading days per month</span>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 6. FOOTER -->
-  <footer class="border-t border-borderwarm bg-parchment-deep/60 mt-10">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+  <!-- FOOTER -->
+  <footer class="border-t border-borderwarm bg-cream-deep/75">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-9 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
-        <p class="font-serif font-semibold text-ink text-base">Chikku Booku</p>
-        <p class="text-xs text-ink-muted mt-0.5">Curated from 398 daily log entries • Chikku Booku 2025–2026</p>
+        <p class="font-serif font-semibold text-ink text-base">Chikku Booku · 2025–2026 Reading Pact</p>
+        <p class="text-xs text-ink-muted mt-0.5">398 reading days · 33 books explored · June 16, 2025 – December 28, 2026</p>
       </div>
-      <div class="flex items-center gap-4 text-xs text-ink-muted">
-        <span>Jun 16, 2025 — Dec 28, 2026</span>
-        <span class="text-borderwarm">•</span>
-        <a href="#top" class="hover:text-terracotta transition-colors font-medium">Back to top ↑</a>
-      </div>
+      <a href="#top" class="text-xs font-medium text-ink-soft hover:text-forest transition-colors">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- BOOK DETAIL MODAL DRAWER -->
+  <!-- BOOK DETAIL MODAL -->
   <div id="bookModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <!-- Backdrop -->
     <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-ink/45 backdrop-blur-xs opacity-0"></div>
 
-    <!-- Modal Panel -->
-    <div id="modalPanel" class="modal-panel relative w-full max-w-xl bg-parchment rounded-3xl border border-borderwarm shadow-2xl overflow-hidden opacity-0 translate-y-4">
-      <!-- Top colored spine stripe -->
+    <div id="modalPanel" class="modal-panel relative w-full max-w-xl bg-cream rounded-3xl border border-borderwarm shadow-2xl overflow-hidden opacity-0 translate-y-4">
       <div id="modalSpine" class="h-2 w-full bg-forest"></div>
 
       <div class="p-6 sm:p-8">
-        <!-- Header row -->
         <div class="flex items-start justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2">
             <span id="modalNumber" class="text-[11px] font-semibold uppercase tracking-widest text-ink-muted">#01</span>
-            <span id="modalStatus" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold">Completed</span>
+            <span id="modalStatus" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border">Completed</span>
           </div>
-          <button id="closeModalBtn" class="p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-borderwarm/60 transition-colors" aria-label="Close review modal">
+          <button id="closeModalBtn" class="p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-borderwarm/60 transition-colors" aria-label="Close modal">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <!-- Book title & author -->
-        <div class="mt-4 flex items-center gap-4">
-          <div id="modalCoverWrap" class="w-12 h-[68px] rounded-md overflow-hidden border border-borderwarm bg-parchment-deep shrink-0 book-cover-frame flex items-center justify-center"></div>
-          <div class="min-w-0 flex-1">
-            <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-ink leading-tight">Book Title</h3>
-            <div class="mt-2 flex items-center gap-2.5">
-              <div id="modalAuthorWrap" class="w-8 h-8 rounded-full overflow-hidden border border-borderwarm bg-parchment-deep shrink-0 flex items-center justify-center"></div>
-              <p id="modalAuthor" class="text-sm sm:text-base text-ink-soft font-medium truncate">Author Name</p>
+        <!-- Book Cover + Author Portrait + Title -->
+        <div class="mt-4 flex items-start gap-4">
+          <div class="flex items-end -space-x-3 shrink-0">
+            <div class="w-14 h-20 rounded-lg overflow-hidden border border-borderwarm shadow-sm bg-cream-deep flex items-center justify-center relative z-0">
+              <img id="modalCoverImg" alt="" class="w-full h-full object-cover hidden" />
+              <div id="modalCoverFallback" class="w-full h-full"></div>
             </div>
+            <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-cream shadow-sm bg-amber-soft text-amberwarm flex items-center justify-center relative z-10 shrink-0" title="Author portrait">
+              <img id="modalAuthorImg" alt="" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" />
+              <span id="modalAuthorFallback" class="text-xs font-bold tracking-tight">AA</span>
+            </div>
+          </div>
+
+          <div class="min-w-0">
+            <h3 id="modalTitle" class="font-serif text-xl sm:text-2xl font-bold text-ink leading-tight">Book Title</h3>
+            <p id="modalAuthor" class="text-sm text-ink-soft mt-1 font-medium">Author Name</p>
           </div>
         </div>
 
-        <!-- Meta Strip -->
-        <div class="mt-5 flex flex-wrap items-center gap-3 py-3 border-y border-borderwarm text-xs text-ink-muted">
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 text-terracotta" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <!-- Metadata Pills -->
+        <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-borderwarm text-ink-soft">
+            <svg class="w-3.5 h-3.5 text-amberwarm" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             <span id="modalDates">Date Range</span>
           </span>
-          <span class="text-borderwarm">•</span>
-          <span class="inline-flex items-center gap-1.5 font-medium text-ink">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-borderwarm text-ink-soft font-medium">
             <svg class="w-3.5 h-3.5 text-forest" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span id="modalDays">0 days</span>
+            <span id="modalDays">11 reading days</span>
           </span>
         </div>
 
-        <!-- Full Candid Review Note -->
-        <div class="mt-5">
-          <p class="text-[11px] font-semibold uppercase tracking-widest text-terracotta mb-2">Candid Reading Note</p>
-          <p id="modalNote" class="text-sm sm:text-base text-ink-soft leading-relaxed whitespace-pre-line max-h-60 overflow-y-auto pr-1">
-            Review text goes here.
+        <!-- Candid Review Note -->
+        <div class="mt-5 bg-white rounded-2xl border border-borderwarm p-5">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-forest mb-2">Candid Reading Note</p>
+          <p id="modalNote" class="text-sm sm:text-base text-ink-soft leading-relaxed whitespace-pre-line">
+            Review text
           </p>
         </div>
 
-        <!-- Footer Prev/Next Navigation -->
-        <div class="mt-8 pt-4 border-t border-borderwarm/70 flex items-center justify-between">
-          <button id="prevBookBtn" class="text-xs font-medium text-ink-soft hover:text-terracotta transition-colors inline-flex items-center gap-1">
+        <!-- Previous / Next Controls -->
+        <div class="mt-6 pt-4 border-t border-borderwarm/70 flex items-center justify-between">
+          <button id="prevBookBtn" class="text-xs font-medium text-ink-soft hover:text-forest transition-colors inline-flex items-center gap-1">
             ← Previous Book
           </button>
-          <button id="nextBookBtn" class="text-xs font-medium text-ink-soft hover:text-terracotta transition-colors inline-flex items-center gap-1">
+          <button id="nextBookBtn" class="text-xs font-medium text-ink-soft hover:text-forest transition-colors inline-flex items-center gap-1">
             Next Book →
           </button>
         </div>
@@ -504,189 +545,769 @@
 
   <!-- APPLICATION SCRIPT -->
   <script>
-    // 5. Complete Dataset of all 33 books with ISBN-13s, primary Wikipedia author query, and full unabridged notes
+    // Complete 33-book archive with verified primary & fallback ISBNs
+    // Status counts: Completed (15), Paused (8), Discarded / Stopped (8), Sampled / Reading (2) = 33
     const booksData = [
-      { id: 1, title: "Average Sucks", author: "Michael Bernoff", wikiAuthor: "Michael Bernoff", isbn: "9781734952308", days: 11, dateRange: "Jun 16 – Jun 26, 2025", status: "Completed", note: "Completed." },
-      { id: 2, title: "The Coming Wave. AI, Power & our Future", author: "Mustafa Suleyman", wikiAuthor: "Mustafa Suleyman", isbn: "9780593593950", days: 9, dateRange: "Jun 27 – Jul 5, 2025", status: "Paused", note: "Completed until Chapter 4. The book is not to my taste. Hence pausing" },
-      { id: 3, title: "The Power Of Your Subconscious Mind", author: "Joseph Murphy", wikiAuthor: "Joseph Murphy (author)", isbn: "9780735204317", days: 4, dateRange: "Jul 6 – Jul 9, 2025", status: "Discarded", note: "Completed until Chapter 3. It starts with conscious & subconscious mind which is good. But suddenly from Chapter 3, the book takes a religious turn which I didn't like. Glanced through the summary at the end of subsequent chapters & found that the book sticks to religious tone. So discarded the book" },
-      { id: 4, title: "The Daily Laws", author: "Robert Greene", wikiAuthor: "Robert Greene (American author)", isbn: "9780593299210", days: 1, dateRange: "Jul 10, 2025", status: "Discarded", note: "Total waste of a book. It is divided into every day of the year like 01-Jan, 02-Jan etc. But the contents of each day is very shallow. It is like a summary of his other hit books like The 48 laws of power." },
-      { id: 5, title: "Build", author: "Tony Fadell", wikiAuthor: "Tony Fadell", isbn: "9780063046061", days: 1, dateRange: "Jul 11, 2025", status: "Paused", note: "The book is only explaining what I have gained from my experience for the past 25 years. Found it very rudimentary since many of these concepts are already explained in other books. Hence pausing." },
-      { id: 6, title: "A Brief History Of Intelligence. Why The Evolution Of The Brain Holds The Key To The Future Of AI", author: "Max Bennett", wikiAuthor: "Max Bennett", isbn: "9780063286344", days: 7, dateRange: "Jul 12 – Jul 18, 2025", status: "Discarded", note: "Completed Chapter 2. Found it very dragging and not to my taste. So skipped and went to read Chapter 22 ChatGPT and the window into the mind. That chapter was good. But discarding this book for the time being." },
-      { id: 7, title: "Agentic AI. Harnessing AI Agents to Reinvent Business, Work & Life", author: "Pascal Bornet", wikiAuthor: "Pascal Bornet", isbn: "9798324943912", days: 8, dateRange: "Jul 19 – Jul 26, 2025", status: "Discarded", note: "Discarded. Chapter 3 onwards it becomes very theoretical. 5 layers of agents - manual to fully automatic. Read until almost end of Chapter 3 but found it very boring" },
-      { id: 8, title: "The Mountain Is You. Transforming Self Sabotage to Self Mastery", author: "Brianna Wiest", wikiAuthor: "Brianna Wiest", isbn: "9781949759228", days: 7, dateRange: "Jul 27 – Aug 2, 2025", status: "Paused", note: "Parked. Completed Chapter 3. Next is Chapter 4 Building Emotional Intelligence. Parking it for the time being since the book is a bit heavy philosophically. And I am not finding what are the steps to be taken. It is very theoretical" },
-      { id: 9, title: "What The Dog Saw", author: "Malcolm Gladwell", wikiAuthor: "Malcolm Gladwell", isbn: "9780316075848", days: 11, dateRange: "Aug 3 – Aug 14, 2025", status: "Paused", note: "Paused. He is taking examples from real life like someone who made rotisserie, someone playing with stocks, hair color etc. Not able to correlate with what he is saying. Completed until 'True Colors' chapter, section 3. Page 87 in my kindle app hp laptop" },
-      { id: 10, title: "How to Be Comfortable with Being Uncomfortable: 43 Weird & Wonderful Ways", author: "Ben Aldridge", wikiAuthor: "Ben Aldridge", isbn: "9781783254101", days: 4, dateRange: "Aug 15 – Aug 19, 2025", status: "Sampled", note: "Sampled / Reading (4 days logged)" },
-      { id: 11, title: "Meditations", author: "Marcus Aurelius", wikiAuthor: "Marcus Aurelius", isbn: "9780812968255", days: 1, dateRange: "Aug 18, 2025", status: "Sampled", note: "Sampled / Reading (1 day logged)" },
-      { id: 12, title: "Build Don’t Talk. Things you wish were taught in school", author: "Raj Shamani", wikiAuthor: "Raj Shamani", isbn: "9780143459682", days: 14, dateRange: "Aug 21 – Sep 7, 2025", status: "Completed", note: "Completed. Good read. Every chapter is short. Hence fits my style of reading. A few chapters are not that great. But overall a good read" },
-      { id: 13, title: "Big Billion Startup. The Untold Flipkart Story", author: "Mihir Dalal", wikiAuthor: "Mihir Dalal", isbn: "9789353573317", days: 25, dateRange: "Sep 8 – Oct 12, 2025", status: "Completed", note: "Completed. Not that great. There are only few instances of brilliance that made Flipkart great e.g. Cash On Delivery, Exclusivity for Xioami. Otherwise it is sheer luck that the company survived. A lot of references to people who joined & left making it a bit difficult to follow." },
-      { id: 14, title: "Mental Models: 30 Thinking Tools that Separate the Average From the Exceptional", author: "Peter Hollins", wikiAuthor: "Peter Hollins", isbn: "9781647431686", days: 11, dateRange: "Oct 13 – Oct 30, 2025", status: "Completed", note: "Completed. Not recommendable. There is no original thinking from the author. It is just an assimilation of popular models like Pareto's law, Murphy's law, Eisenhower matrix etc." },
-      { id: 15, title: "Algorithms to Live By. The Computer Science of Human Decisions", author: "Brian Christian & Tom Griffiths", wikiAuthor: "Brian Christian", isbn: "9781627790369", days: 3, dateRange: "Nov 2 – Nov 4, 2025", status: "Stopped", note: "Too complicated a book. Too much of mathematics and probability. Not my cup of tea. Hence stopped" },
-      { id: 16, title: "Switch. How to change things when change is hard", author: "Dan Heath, Chip Heath", wikiAuthor: "Chip Heath", isbn: "9780385528757", days: 27, dateRange: "Nov 6 – Dec 21, 2025", status: "Completed", note: "Completed. It has some good suggestions. For e.g. look at bright spots of what is working instead of looking at what is not working. Has a lot of real life examples. Protecting parrot, 420 gloves, Malnutrition in Vietnam, 5 min room cleaning etc. Many of the suggestions though are known but the author has packaged in a different way. For e.g. instead of scaring people with big picture, define shorter steps that can be achieved. Action triggers where you do stretch exercise before japichifying. I could not get into a flow though while reading this book. For e.g. I really enjoyed reading Build Don't Talk book." },
-      { id: 17, title: "Never split the difference. Negotiating as if your life depended on it", author: "Chris Voss", wikiAuthor: "Chris Voss", isbn: "9780062407801", days: 23, dateRange: "Dec 22, 2025 – Jan 18, 2026", status: "Completed", note: "Completed. Good read. Took 10+ notes which can be referred later. What does it take to be successful here is a question I used effectively in ongoing interviews and found a very good connect with the interviewers. You don't rise to the occasion, you fall to your highest levels of preparation is a good quote too" },
-      { id: 18, title: "The Practicing Mind. Love The Process", author: "Thomas M Sterner", wikiAuthor: "Thomas M. Sterner", isbn: "9781608680900", days: 7, dateRange: "Jan 19 – Jan 25, 2026", status: "Completed", note: "Completed. Short book. Easy read. It tells to focus on the present moment rather than worry about past or future. I realized the power of staying in current moment a few days back when I was preparing for System Design interviews for job change within & outside Walmart. It surely gives you a very peaceful mind and a laser sharp focus to grasp the stuff you are learning. The book did not give new knowledge as such but it reinforced my belief on enjoying the current moment than worrying about that big complex goal that I need to achieve. Once you achieve the goal, you don't feel that accomplishment also since you would have moved on to a bigger goal" },
-      { id: 19, title: "Captivate. The Science Of Succeeding With People", author: "Vanessa Van Edwards", wikiAuthor: "Vanessa Van Edwards", isbn: "9780399564482", days: 11, dateRange: "Jan 26 – Feb 6, 2026", status: "Discarded", note: "Read until chapter 5 and found it interesting. Took notes as well. But after that it turned into something I am not able to connect with. For e.g. chapter 6 talks about reading body languages. Anger means two vertical creases in between the eyebrows. I couldn't connect with this. Also glanced through the following chapters & all of those were connecting back to the body language theory. Hence discarded the book at this point of time" },
-      { id: 20, title: "Show Your Work", author: "Austin Kleon", wikiAuthor: "Austin Kleon", isbn: "9780761178972", days: 7, dateRange: "Feb 8 – Feb 14, 2026", status: "Completed", note: "Completed. A simple book to read with a lot of big text and graphics. The main thing I learnt is to be active in social media. I posted my first ever 2 tweets in X while reading this book. The book is true to the title and gives tips on how to show your work" },
-      { id: 21, title: "Think Again. The Power Of Knowing What You Don’t Know", author: "Adam Grant", wikiAuthor: "Adam Grant", isbn: "9781984878106", days: 18, dateRange: "Feb 15 – Mar 8, 2026", status: "Completed", note: "Completed. Very good book. Marked a lot of takeaways. If I have to pick one, it says Happiness depends on the frequency of +ve emotions and not on intensity. Not an easy read. But enjoyed putting those tough sentences in Gemini and understanding their meanings in plain English. Have good ideas that can be implemented at work. Keep referring to the highlighted notes to refresh my thoughts." },
-      { id: 22, title: "10 Percent Human", author: "Alanna Collen", wikiAuthor: "Alanna Collen", isbn: "9780062345981", days: 13, dateRange: "Mar 9 – Mar 22, 2026", status: "Paused", note: "Completed Chapter 3 Mind Control. Next chapter to read is Chapter 4 The Selfish Microbe. Pausing for the time being. It is a good book. Different genre from what I usually read. However it is becoming heavy on biology, how the microbiota affects gut, brain etc. Can restart this book after a break" },
-      { id: 23, title: "How To Fail At Almost Everything And Still Win Big", author: "Scott Adams", wikiAuthor: "Scott Adams", isbn: "9781591847748", days: 12, dateRange: "Mar 23 – Apr 4, 2026", status: "Paused", note: "Paused. Completed reading Chapter 20. Next chapter to read is Chapter 21 The Math Of Success. Though it is funny here & there, there is no depth in his writing i.e. he is just explaining what he did in his life and there is no message coming through. For e.g. he did 20 odd jobs and failed in everything. So what?" },
-      { id: 24, title: "Think Like A Monk", author: "Jay Shetty", wikiAuthor: "Jay Shetty", isbn: "9781982134488", days: 25, dateRange: "Apr 6 – May 8, 2026", status: "Completed", note: "Good book. Read it completely. What I liked is that each section is 1-3 pages. I really like such books. Author has given a lot of real life examples. There are references to Bhagavad Gita and other scriptures as well." },
-      { id: 25, title: "The Art of Focus. 45 Stories to Uplift the Mind and Transform the Heart", author: "Gauranga Das", wikiAuthor: "Gauranga Das", isbn: "9780143456551", days: 11, dateRange: "May 9 – May 24, 2026", status: "Completed", note: "Completed. My goal is to quote Sanskrit slokas apt for the occasion. This book has tons of them. Every chapter has at least 1 sloka that is relevant. May be I can memorize this later to stun people with my knowledge. Some of the stories are cliché. For e.g. black dot on a white paper, the guy who charges $2,000 for putting that chalk mark on the ship engine. And the moral following the story is very heavy on philosophy and not enjoyable. So after around 10 chapters, I started reading only the stories and skipped the philosophy part" },
-      { id: 26, title: "Courage To Be Disliked", author: "Ichiro Kishimi & Fumitake Koga", wikiAuthor: "Ichiro Kishimi", isbn: "9781501197274", days: 9, dateRange: "May 25 – Jun 6, 2026", status: "Paused", note: "Paused. It is a dialog based book which is unique. It is between a Philosopher and a Youth. The concepts are not new though. For e.g. it says do not compare yourself with anyone else in the world. Do not live for someone else's expectations etc. The chapters are small, typically in the 4-5 pages range which makes it easy to read. However the language is a bit complex for me. Completed \"Do not live to satisfy the expectations of others\". The next chapter to read is \"How to separate tasks\". Pausing reading this book for now. Can read it later if I get interested again." },
-      { id: 27, title: "Range: Why Generalists Triumph In A Specialized World", author: "David Epstein", wikiAuthor: "David Epstein (journalist)", isbn: "9780735214484", days: 9, dateRange: "Jun 7 – Jun 19, 2026", status: "Paused", note: "Paused. Starts off very well. Drives the point that 10,000 hours is effective only in kind environments like golf, playing chess where repeated practice would give you expertise. But it won't help in wicked environments like Hospital or Age of Empires video game where there are multiple layers of information to be processed and there are no fixed rules. Chapter 2 is a bore. Gives too much of PhD like examples in music. The crux being that musicians who tried various instruments initially and then settled for one became much better experts than ones who stuck to only 1 instrument from the beginning. Chapters 3 & 4 continue to be bore. Takes up a topic like education and gives too many details which are uninteresting and difficult to follow" },
-      { id: 28, title: "AI Snake Oil", author: "Arvind Narayanan & Sayash Kapoor", wikiAuthor: "Arvind Narayanan", isbn: "9780691249131", days: 33, dateRange: "Jun 21 – Jul 24, 2026", status: "Completed", note: "Completed. Good read. There are many real life examples quoted in this book. For e.g. the model used in hospitals to predict Sepsis. Divides AI into 3 main streams, Predictive AI, Generative AI and AI used for content moderation. Nothing outstanding stands out in this book. But was a good book to read" },
-      { id: 29, title: "How We Got To Now", author: "Steven Johnson", wikiAuthor: "Steven Johnson (author)", isbn: "9781594632969", days: 22, dateRange: "Jul 25 – Sep 4, 2026", status: "Completed", note: "Good one. It is a different book from what I have read until now. There are six chapters are Glass, Cold, Sound, Clean, Time & Light. And the author explains how invention around these 6 resulted in big changes in history. For e.g. with glass & specs coming in, the printing press saw a huge jump since many people wanted to read. I found the author exaggerating a bit to somehow prove his point but it is fun to read." },
-      { id: 30, title: "Million Dollar Weekend", author: "Noah Kagan", wikiAuthor: "Noah Kagan", isbn: "9780593539774", days: 4, dateRange: "Sep 16 – Sep 27, 2026", status: "Paused", note: "Paused. No specific reason. Felt like reading a new book. Read until Page 66 of 218 in my Zenbook 14 Kindle" },
-      { id: 31, title: "The Power Of Moments", author: "Chip & Dan Heath", wikiAuthor: "Chip Heath", isbn: "9781501147760", days: 21, dateRange: "Oct 2 – Nov 13, 2026", status: "Completed", note: "Good one. Easy to read. Many examples which are practical are given. Highlighted a lot of stuff. This is the book where I practiced reading it sitting on Bean Bag in MBR. It was a great experience. Refer to the highlighted notes once in a while" },
-      { id: 32, title: "The Four Agreements. A Practical Guide To Personal Freedom", author: "Don Miguel Ruiz", wikiAuthor: "Don Miguel Ruiz", isbn: "9781878424310", days: 5, dateRange: "Nov 14 – Nov 19, 2026", status: "Paused", note: "Paused after a few chapters. Didn't realize that the book was published in 1997. The principles mentioned are cliche now. So stopped reading" },
-      { id: 33, title: "Tiny Experiments: How to Live Freely in a Goal Obsessed World", author: "Anne-Laure Le Cunff", wikiAuthor: "Anne-Laure Le Cunff", isbn: "9780593715901", days: 24, dateRange: "Nov 21 – Dec 28, 2026", status: "Completed", note: "Completed. Good read. The fundamental message is not to set linear goals (e.g. lose 5 kg weight) but to repeat an action for a certain period of time (e.g. I will do home exercises for 10 mins daily until I leave for Uttarakhand trip)." }
+      {
+        id: 1,
+        title: "Average Sucks",
+        author: "Michael Bernoff",
+        isbn: "9781734733808",
+        days: 11,
+        dateRange: "Jun 16 – Jun 26, 2025",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Completed.",
+        coverStyle: { bg: "#1E293B", fg: "#F8FAFC", accent: "#F59E0B", label: "AVERAGE SUCKS" }
+      },
+      {
+        id: 2,
+        title: "The Coming Wave. AI, Power & our Future",
+        author: "Mustafa Suleyman",
+        isbn: "9780593593950",
+        days: 9,
+        dateRange: "Jun 27 – Jul 5, 2025",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Completed until Chapter 4. The book is not to my taste. Hence pausing.",
+        coverStyle: { bg: "#0F172A", fg: "#FFFFFF", accent: "#38BDF8", label: "THE COMING WAVE" }
+      },
+      {
+        id: 3,
+        title: "The Power Of Your Subconscious Mind",
+        author: "Joseph Murphy",
+        isbn: "9780735204317",
+        days: 4,
+        dateRange: "Jul 6 – Jul 9, 2025",
+        status: "Discarded",
+        filterGroup: "discarded",
+        note: "Completed until Chapter 3. Starts well with conscious & subconscious mind, then takes a religious turn from Ch. 3 onwards. Discarded.",
+        coverStyle: { bg: "#1E3A8A", fg: "#FEF3C7", accent: "#FBBF24", label: "SUBCONSCIOUS MIND" }
+      },
+      {
+        id: 4,
+        title: "The Daily Laws",
+        author: "Robert Greene",
+        isbn: "9780593299210",
+        days: 1,
+        dateRange: "Jul 10, 2025",
+        status: "Discarded",
+        filterGroup: "discarded",
+        note: "Divided into daily entries like 01-Jan, 02-Jan, but each day's content is very shallow—like a summary of his other hit books.",
+        coverStyle: { bg: "#18181B", fg: "#FDE68A", accent: "#D97706", label: "THE DAILY LAWS" }
+      },
+      {
+        id: 5,
+        title: "Build",
+        author: "Tony Fadell",
+        isbn: "9780063046061",
+        fallbackIsbn: "9780552177757",
+        days: 1,
+        dateRange: "Jul 11, 2025",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Only explains what I have gained from 25 years of experience. Found it rudimentary since many concepts are already in other books. Hence pausing.",
+        coverStyle: { bg: "#FACC15", fg: "#111827", accent: "#EA580C", label: "BUILD" }
+      },
+      {
+        id: 6,
+        title: "A Brief History Of Intelligence",
+        author: "Max Bennett",
+        isbn: "9780063286344",
+        days: 7,
+        dateRange: "Jul 12 – Jul 18, 2025",
+        status: "Discarded",
+        filterGroup: "discarded",
+        note: "Completed Chapter 2. Found it dragging. Skipped to Ch. 22 (ChatGPT and the window into the mind), which was good, then discarded for the time being.",
+        coverStyle: { bg: "#312E81", fg: "#EEF2FF", accent: "#818CF8", label: "INTELLIGENCE" }
+      },
+      {
+        id: 7,
+        title: "Agentic AI. Harnessing AI Agents to Reinvent Business, Work & Life",
+        author: "Pascal Bornet",
+        isbn: "9789819815661",
+        fallbackIsbn: "9789819816224",
+        days: 8,
+        dateRange: "Jul 19 – Jul 26, 2025",
+        status: "Discarded",
+        filterGroup: "discarded",
+        note: "Chapter 3 onwards becomes very theoretical (5 layers of agents from manual to fully automatic). Found it boring and discarded.",
+        coverStyle: { bg: "#0B192C", fg: "#E0F2FE", accent: "#0EA5E9", label: "AGENTIC AI" }
+      },
+      {
+        id: 8,
+        title: "The Mountain Is You",
+        author: "Brianna Wiest",
+        isbn: "9781949759228",
+        days: 7,
+        dateRange: "Jul 27 – Aug 2, 2025",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Completed Chapter 3. Heavy philosophically and very theoretical without concrete steps. Parking it for now.",
+        coverStyle: { bg: "#3F3F46", fg: "#FAF7F2", accent: "#D4A373", label: "MOUNTAIN IS YOU" }
+      },
+      {
+        id: 9,
+        title: "What The Dog Saw",
+        author: "Malcolm Gladwell",
+        isbn: "9780316075848",
+        days: 11,
+        dateRange: "Aug 3 – Aug 14, 2025",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Real-life examples (rotisserie, stocks, hair color) felt hard to correlate with the core point. Paused at 'True Colors', Sec. 3, p. 87.",
+        coverStyle: { bg: "#7C2D12", fg: "#FFF7ED", accent: "#FB923C", label: "WHAT THE DOG SAW" }
+      },
+      {
+        id: 10,
+        title: "How to Be Comfortable with Being Uncomfortable",
+        author: "Ben Aldridge",
+        isbn: "9781786783790",
+        days: 4,
+        dateRange: "Aug 15 – Aug 19, 2025",
+        status: "Reading",
+        filterGroup: "sampled",
+        note: "Reading log paused after 4 days (no final review logged).",
+        coverStyle: { bg: "#B91C1C", fg: "#FEF2F2", accent: "#FACC15", label: "UNCOMFORTABLE" }
+      },
+      {
+        id: 11,
+        title: "Meditations",
+        author: "Marcus Aurelius",
+        isbn: "9780812968255",
+        days: 1,
+        dateRange: "Aug 18, 2025",
+        status: "Reading",
+        filterGroup: "sampled",
+        note: "Sampled for 1 day (no final review logged).",
+        coverStyle: { bg: "#292524", fg: "#F5F5F4", accent: "#A8A29E", label: "MEDITATIONS" }
+      },
+      {
+        id: 12,
+        title: "Build Don’t Talk",
+        author: "Raj Shamani",
+        isbn: "9780143459682",
+        days: 14,
+        dateRange: "Aug 21 – Sep 7, 2025",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Good read. Every chapter is short, which fits my reading style. Overall a very enjoyable book.",
+        coverStyle: { bg: "#D97706", fg: "#FFFBEB", accent: "#1C1917", label: "BUILD DON'T TALK" }
+      },
+      {
+        id: 13,
+        title: "Big Billion Startup",
+        author: "Mihir Dalal",
+        isbn: "9789353056605",
+        fallbackIsbn: "9789353573126",
+        days: 25,
+        dateRange: "Sep 8 – Oct 12, 2025",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Not that great. Only a few instances of brilliance (COD, Xiaomi exclusivity). Too many references to people joining and leaving.",
+        coverStyle: { bg: "#1D4ED8", fg: "#EFF6FF", accent: "#FACC15", label: "BIG BILLION" }
+      },
+      {
+        id: 14,
+        title: "Mental Models",
+        author: "Peter Hollins",
+        isbn: "9781647430139",
+        fallbackIsbn: "9781647431549",
+        days: 11,
+        dateRange: "Oct 13 – Oct 30, 2025",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Not recommendable. No original thinking—just an assimilation of popular models like Pareto's law, Murphy's law, and Eisenhower matrix.",
+        coverStyle: { bg: "#334155", fg: "#F8FAFC", accent: "#38BDF8", label: "MENTAL MODELS" }
+      },
+      {
+        id: 15,
+        title: "Algorithms to Live By",
+        author: "Brian Christian & Tom Griffiths",
+        isbn: "9781627790369",
+        days: 3,
+        dateRange: "Nov 2 – Nov 4, 2025",
+        status: "Stopped",
+        filterGroup: "discarded",
+        note: "Too complicated—too much mathematics and probability. Not my cup of tea. Hence stopped.",
+        coverStyle: { bg: "#064E3B", fg: "#ECFDF5", accent: "#34D399", label: "ALGORITHMS" }
+      },
+      {
+        id: 16,
+        title: "Switch",
+        author: "Dan Heath & Chip Heath",
+        isbn: "9780385528757",
+        days: 27,
+        dateRange: "Nov 6 – Dec 21, 2025",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Some good suggestions (look at bright spots, shorter steps, action triggers). Lots of real-life examples, though hard to get into a flow.",
+        coverStyle: { bg: "#EA580C", fg: "#FFF7ED", accent: "#FEF08A", label: "SWITCH" }
+      },
+      {
+        id: 17,
+        title: "Never Split the Difference",
+        author: "Chris Voss",
+        isbn: "9780062407801",
+        days: 23,
+        dateRange: "Dec 22, 2025 – Jan 18, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Good read. Took 10+ notes for later reference. Used 'What does it take to be successful here?' effectively in interviews.",
+        coverStyle: { bg: "#18181B", fg: "#FFFFFF", accent: "#EF4444", label: "NEVER SPLIT" }
+      },
+      {
+        id: 18,
+        title: "The Practicing Mind",
+        author: "Thomas M. Sterner",
+        isbn: "9781608680900",
+        days: 7,
+        dateRange: "Jan 19 – Jan 25, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Short, easy read. Focus on the present moment rather than worrying about big future goals—gave peaceful mind and laser-sharp focus during interview prep.",
+        coverStyle: { bg: "#1B4332", fg: "#F0FDF4", accent: "#BBF7D0", label: "PRACTICING MIND" }
+      },
+      {
+        id: 19,
+        title: "Captivate",
+        author: "Vanessa Van Edwards",
+        isbn: "9780399564482",
+        days: 11,
+        dateRange: "Jan 26 – Feb 6, 2026",
+        status: "Discarded",
+        filterGroup: "discarded",
+        note: "Interesting until Chapter 5 with good notes. Turned heavily into reading body language theory from Ch. 6 onwards, which I couldn't connect with.",
+        coverStyle: { bg: "#BE123C", fg: "#FFF1F2", accent: "#FDE047", label: "CAPTIVATE" }
+      },
+      {
+        id: 20,
+        title: "Show Your Work",
+        author: "Austin Kleon",
+        isbn: "9780761178972",
+        days: 7,
+        dateRange: "Feb 8 – Feb 14, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Simple book with big text and graphics. Main takeaway: be active on social media. Posted my first ever 2 tweets on X while reading this.",
+        coverStyle: { bg: "#F4F4F5", fg: "#18181B", accent: "#EAB308", label: "SHOW YOUR WORK" }
+      },
+      {
+        id: 21,
+        title: "Think Again",
+        author: "Adam Grant",
+        isbn: "9781984878106",
+        days: 18,
+        dateRange: "Feb 15 – Mar 8, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Very good book with lots of takeaways. Key quote: happiness depends on frequency of positive emotions, not intensity. Great ideas for work.",
+        coverStyle: { bg: "#1E3A8A", fg: "#FFFFFF", accent: "#F97316", label: "THINK AGAIN" }
+      },
+      {
+        id: 22,
+        title: "10 Percent Human",
+        author: "Alanna Collen",
+        isbn: "9780062345981",
+        days: 13,
+        dateRange: "Mar 9 – Mar 22, 2026",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Completed Ch. 3 Mind Control. Good book in a different genre, but getting heavy on biology (microbiota, gut-brain). Pausing for a break.",
+        coverStyle: { bg: "#0F766E", fg: "#F0FDFA", accent: "#5EEAD4", label: "10% HUMAN" }
+      },
+      {
+        id: 23,
+        title: "How To Fail At Almost Everything And Still Win Big",
+        author: "Scott Adams",
+        isbn: "9781591847748",
+        days: 12,
+        dateRange: "Mar 23 – Apr 4, 2026",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Read through Ch. 20. Funny here and there, but lacks depth or a clear takeaway message.",
+        coverStyle: { bg: "#B45309", fg: "#FFFBEB", accent: "#FDE68A", label: "HOW TO FAIL" }
+      },
+      {
+        id: 24,
+        title: "Think Like A Monk",
+        author: "Jay Shetty",
+        isbn: "9781982134488",
+        days: 25,
+        dateRange: "Apr 6 – May 8, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Good book. Loved that each section is 1–3 pages. Plenty of real-life examples plus references to the Bhagavad Gita and scriptures.",
+        coverStyle: { bg: "#C2410C", fg: "#FFF7ED", accent: "#FED7AA", label: "THINK LIKE A MONK" }
+      },
+      {
+        id: 25,
+        title: "The Art of Focus",
+        author: "Gauranga Das",
+        isbn: "9780143452744",
+        days: 11,
+        dateRange: "May 9 – May 24, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Tons of relevant Sanskrit slokas in every chapter. Some stories are cliché and morals are philosophically heavy, so read mainly the stories after Ch. 10.",
+        coverStyle: { bg: "#7C2D12", fg: "#FEF3C7", accent: "#F59E0B", label: "ART OF FOCUS" }
+      },
+      {
+        id: 26,
+        title: "Courage To Be Disliked",
+        author: "Ichiro Kishimi & Fumitake Koga",
+        isbn: "9781760630720",
+        fallbackIsbn: "9781501197274",
+        days: 9,
+        dateRange: "May 25 – Jun 6, 2026",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Unique dialogue format (Philosopher & Youth) with short 4–5 page chapters. Language felt a bit complex. Paused after 'Do not live to satisfy the expectations of others'.",
+        coverStyle: { bg: "#1E40AF", fg: "#EFF6FF", accent: "#93C5FD", label: "COURAGE" }
+      },
+      {
+        id: 27,
+        title: "Range: Why Generalists Triumph In A Specialized World",
+        author: "David Epstein",
+        isbn: "9780735214484",
+        days: 9,
+        dateRange: "Jun 7 – Jun 19, 2026",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Strong start on kind vs. wicked environments. Chapters 2–4 dragged with overly detailed academic examples in music and education.",
+        coverStyle: { bg: "#047857", fg: "#ECFDF5", accent: "#FBBF24", label: "RANGE" }
+      },
+      {
+        id: 28,
+        title: "AI Snake Oil",
+        author: "Arvind Narayanan & Sayash Kapoor",
+        isbn: "9780691249131",
+        fallbackIsbn: "9780691269948",
+        days: 33,
+        dateRange: "Jun 21 – Jul 24, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Good read with real-life examples (like sepsis prediction models). Breaks AI into Predictive AI, Generative AI, and Content Moderation.",
+        coverStyle: { bg: "#111827", fg: "#F9FAFB", accent: "#10B981", label: "AI SNAKE OIL" }
+      },
+      {
+        id: 29,
+        title: "How We Got To Now",
+        author: "Steven Johnson",
+        isbn: "9781594633935",
+        days: 22,
+        dateRange: "Jul 25 – Sep 4, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Six chapters—Glass, Cold, Sound, Clean, Time & Light—exploring how everyday inventions reshaped history. Slightly exaggerated at times, but fun to read.",
+        coverStyle: { bg: "#1E293B", fg: "#F8FAFC", accent: "#38BDF8", label: "HOW WE GOT TO NOW" }
+      },
+      {
+        id: 30,
+        title: "Million Dollar Weekend",
+        author: "Noah Kagan",
+        isbn: "9780593539774",
+        days: 4,
+        dateRange: "Sep 16 – Sep 27, 2026",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "No specific reason—felt like starting a new book. Paused at Page 66 of 218 on Kindle.",
+        coverStyle: { bg: "#15803D", fg: "#F0FDF4", accent: "#FACC15", label: "MILLION DOLLAR" }
+      },
+      {
+        id: 31,
+        title: "The Power Of Moments",
+        author: "Chip Heath & Dan Heath",
+        isbn: "9781501147760",
+        days: 21,
+        dateRange: "Oct 2 – Nov 13, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Good, easy read with practical examples and lots of highlights. Enjoyed reading this on the bean bag in the master bedroom.",
+        coverStyle: { bg: "#D97706", fg: "#FFFBEB", accent: "#FFFFFF", label: "POWER OF MOMENTS" }
+      },
+      {
+        id: 32,
+        title: "The Four Agreements",
+        author: "Don Miguel Ruiz",
+        isbn: "9781878424310",
+        days: 5,
+        dateRange: "Nov 14 – Nov 19, 2026",
+        status: "Paused",
+        filterGroup: "paused",
+        note: "Published in 1997; principles felt cliché today. Stopped after a few chapters.",
+        coverStyle: { bg: "#9A3412", fg: "#FFF7ED", accent: "#FDBA74", label: "FOUR AGREEMENTS" }
+      },
+      {
+        id: 33,
+        title: "Tiny Experiments",
+        author: "Anne-Laure Le Cunff",
+        isbn: "9780593715024",
+        fallbackIsbn: "9780593715147",
+        days: 24,
+        dateRange: "Nov 21 – Dec 28, 2026",
+        status: "Completed",
+        filterGroup: "completed",
+        note: "Good read. Core message: avoid rigid linear goals; instead, commit to repeating an action for a set period of time.",
+        coverStyle: { bg: "#1B4332", fg: "#FAF7F2", accent: "#F59E0B", label: "TINY EXPERIMENTS" }
+      }
     ];
 
-    // Runtime caches for fetched book covers & author portraits
-    const coverCache = {};
-    const authorPhotoCache = {};
-
-    // Monthly momentum data
-    const monthlyLabels = [
-      "Jun '25", "Jul '25", "Aug '25", "Sep '25", "Oct '25", "Nov '25", "Dec '25",
-      "Jan '26", "Feb '26", "Mar '26", "Apr '26", "May '26", "Jun '26", "Jul '26",
-      "Aug '26", "Sep '26", "Oct '26", "Nov '26", "Dec '26"
+    // Monthly consistency data (Jun 2025 – Dec 2026)
+    const monthlyMomentum = [
+      { label: "Jun '25", days: 15, perfect: false },
+      { label: "Jul '25", days: 31, perfect: true },
+      { label: "Aug '25", days: 28, perfect: false },
+      { label: "Sep '25", days: 19, perfect: false },
+      { label: "Oct '25", days: 21, perfect: false },
+      { label: "Nov '25", days: 14, perfect: false },
+      { label: "Dec '25", days: 25, perfect: false },
+      { label: "Jan '26", days: 27, perfect: false },
+      { label: "Feb '26", days: 23, perfect: false },
+      { label: "Mar '26", days: 28, perfect: false },
+      { label: "Apr '26", days: 24, perfect: false },
+      { label: "May '26", days: 20, perfect: false },
+      { label: "Jun '26", days: 23, perfect: false },
+      { label: "Jul '26", days: 31, perfect: true },
+      { label: "Aug '26", days: 13, perfect: false },
+      { label: "Sep '26", days: 6, perfect: false },
+      { label: "Oct '26", days: 13, perfect: false },
+      { label: "Nov '26", days: 22, perfect: false },
+      { label: "Dec '26", days: 15, perfect: false }
     ];
-    const monthlyValues = [
-      15, 31, 28, 19, 21, 14, 25,
-      27, 23, 28, 24, 20, 23, 31,
-      13, 6, 13, 22, 15
-    ];
 
-    // State
+    // Clean Wikipedia page title mappings for author portraits
+    const wikiAuthorPageTitles = {
+      "Michael Bernoff": "Michael_Bernoff",
+      "Mustafa Suleyman": "Mustafa_Suleyman",
+      "Joseph Murphy": "Joseph_Murphy_(author)",
+      "Robert Greene": "Robert_Greene_(American_author)",
+      "Tony Fadell": "Tony_Fadell",
+      "Max Bennett": "Max_Bennett",
+      "Pascal Bornet": "Pascal_Bornet",
+      "Brianna Wiest": "Brianna_Wiest",
+      "Malcolm Gladwell": "Malcolm_Gladwell",
+      "Ben Aldridge": "Ben_Aldridge",
+      "Marcus Aurelius": "Marcus_Aurelius",
+      "Raj Shamani": "Raj_Shamani",
+      "Mihir Dalal": "Mihir_Dalal",
+      "Peter Hollins": "Peter_Hollins",
+      "Brian Christian & Tom Griffiths": "Brian_Christian",
+      "Dan Heath & Chip Heath": "Chip_Heath",
+      "Chip Heath & Dan Heath": "Chip_Heath",
+      "Chris Voss": "Chris_Voss",
+      "Thomas M. Sterner": "Thomas_M._Sterner",
+      "Vanessa Van Edwards": "Vanessa_Van_Edwards",
+      "Austin Kleon": "Austin_Kleon",
+      "Adam Grant": "Adam_Grant",
+      "Alanna Collen": "Alanna_Collen",
+      "Scott Adams": "Scott_Adams",
+      "Jay Shetty": "Jay_Shetty",
+      "Gauranga Das": "Gauranga_Das",
+      "Ichiro Kishimi & Fumitake Koga": "Ichiro_Kishimi",
+      "David Epstein": "David_Epstein_(journalist)",
+      "Arvind Narayanan & Sayash Kapoor": "Arvind_Narayanan",
+      "Steven Johnson": "Steven_Johnson_(author)",
+      "Noah Kagan": "Noah_Kagan",
+      "Don Miguel Ruiz": "Don_Miguel_Ruiz",
+      "Don Miguel Riuz": "Don_Miguel_Ruiz",
+      "Anne-Laure Le Cunff": "Anne-Laure_Le_Cunff",
+      "Ann Laure Le Cunff": "Anne-Laure_Le_Cunff",
+      "Van Vanessa Edwards": "Vanessa_Van_Edwards",
+      "Brian Christian.  Griffiths": "Brian_Christian",
+      "Dan Heath, Chip Heath": "Chip_Heath",
+      "Chip & Dan Heath": "Chip_Heath"
+    };
+
+    // Secondary search names (useful for co-authored books or disambiguation)
+    const authorSearchFallbacks = {
+      "Joseph Murphy": "Joseph Murphy author",
+      "Robert Greene": "Robert Greene author",
+      "Michael Bernoff": "Michael Bernoff author",
+      "Tony Fadell": "Tony Fadell",
+      "Max Bennett": "Max Bennett AI",
+      "Pascal Bornet": "Pascal Bornet AI",
+      "Ben Aldridge": "Ben Aldridge author",
+      "Mihir Dalal": "Mihir Dalal journalist",
+      "Peter Hollins": "Peter Hollins author",
+      "Thomas M. Sterner": "Thomas Sterner author",
+      "Brian Christian & Tom Griffiths": "Brian Christian",
+      "Dan Heath & Chip Heath": "Dan Heath author",
+      "Chip Heath & Dan Heath": "Chip Heath author",
+      "Ichiro Kishimi & Fumitake Koga": "Fumitake Koga",
+      "Arvind Narayanan & Sayash Kapoor": "Arvind Narayanan",
+      "David Epstein": "David Epstein journalist",
+      "Steven Johnson": "Steven Johnson author"
+    };
+
+    // Direct reliable Wikimedia/Wikipedia portrait URLs where known
+    const directAuthorPhotoUrls = {};
+
+    // UI State
     let activeFilter = 'all';
     let searchQuery = '';
-    let sortBy = 'chrono';
+    let sortBy = 'chrono-first';
     let currentModalBookId = null;
 
-    // Status helpers
-    function getStatusStyle(status) {
-      if (status === 'Completed') {
+    // Fresh localStorage keys so old bad cached covers or null author entries are never reused
+    const CACHE_KEY_COVERS = 'cb_v2_covers';
+    const CACHE_KEY_AUTHORS = 'cb_v3_authors';
+    let coverCache = {};
+    let authorCache = {};
+
+    try {
+      coverCache = JSON.parse(localStorage.getItem(CACHE_KEY_COVERS) || '{}');
+      authorCache = JSON.parse(localStorage.getItem(CACHE_KEY_AUTHORS) || '{}');
+    } catch (e) {
+      coverCache = {};
+      authorCache = {};
+    }
+
+    function saveCaches() {
+      try {
+        localStorage.setItem(CACHE_KEY_COVERS, JSON.stringify(coverCache));
+        localStorage.setItem(CACHE_KEY_AUTHORS, JSON.stringify(authorCache));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getWikiSlug(author) {
+      if (wikiAuthorPageTitles[author]) return wikiAuthorPageTitles[author];
+      return author.split('&')[0].split(',')[0].trim().replace(/\s+/g, '_');
+    }
+
+    function getAuthorInitials(author) {
+      const clean = author.split('&')[0].split(',')[0].trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return '?';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function getStatusStyle(book) {
+      if (book.status === 'Completed') {
         return {
+          label: 'Completed',
           spine: 'bg-forest',
-          badge: 'bg-forest-soft text-forest border-forest/15',
-          label: 'Completed'
+          badge: 'bg-forest-soft text-forest border-forest/20'
+        };
+      }
+      if (book.status === 'Discarded' || book.status === 'Stopped') {
+        return {
+          label: book.status,
+          spine: 'bg-terracotta',
+          badge: 'bg-terracotta-soft text-terracotta border-terracotta/20'
+        };
+      }
+      if (book.status === 'Reading') {
+        return {
+          label: 'Reading',
+          spine: 'bg-sky-700',
+          badge: 'bg-sky-50 text-sky-800 border-sky-200'
         };
       }
       return {
-        spine: 'bg-ambermuted',
-        badge: 'bg-amber-soft text-ambermuted border-ambermuted/20',
-        label: status
+        label: 'Paused',
+        spine: 'bg-amberwarm',
+        badge: 'bg-amber-soft text-amberwarm border-amberwarm/20'
       };
     }
 
-    // Animate KPI numbers
-    function animateKPIs() {
-      const counters = document.querySelectorAll('.kpi-num');
-      counters.forEach(el => {
-        const target = parseFloat(el.dataset.target);
-        const decimals = parseInt(el.dataset.decimals || '0', 10);
-        const duration = 1100;
-        const start = performance.now();
-
-        function update(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-          const value = target * eased;
-          el.textContent = decimals > 0 ? value.toFixed(decimals) : Math.round(value);
-          if (progress < 1) {
-            requestAnimationFrame(update);
-          } else {
-            el.textContent = decimals > 0 ? target.toFixed(decimals) : target;
-          }
-        }
-        requestAnimationFrame(update);
+    // Fetch actual author portrait via multi-tier live fallback chain:
+    // 1) Wikipedia REST API summary endpoint
+    // 2) Wikipedia MediaWiki Search + PageImages API ({name} author)
+    // 3) Open Library Author Search + covers.openlibrary.org/a/olid/{key}-M.jpg?default=false
+    // Only successful image URLs are persisted to cb_v3_authors in localStorage.
+    function testImageLoads(url) {
+      return new Promise(resolve => {
+        if (!url) return resolve(false);
+        const probe = new Image();
+        probe.referrerPolicy = 'no-referrer';
+        probe.onload = () => resolve(probe.naturalWidth > 0 && probe.naturalHeight > 0);
+        probe.onerror = () => resolve(false);
+        probe.src = url;
       });
     }
 
-    // Initialize Chart.js Momentum Chart
-    function initMomentumChart() {
-      const canvas = document.getElementById('momentumChart');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+    async function resolveAuthorPhotoUrl(book) {
+      const slug = getWikiSlug(book.author);
+      if (slug in authorCache && authorCache[slug]) {
+        return authorCache[slug];
+      }
 
-      const barColors = monthlyValues.map(val =>
-        val === 31 ? '#166534' : 'rgba(194, 65, 12, 0.78)'
-      );
-      const hoverColors = monthlyValues.map(val =>
-        val === 31 ? '#14532D' : '#C2410C'
-      );
+      // Clean primary author name for search fallbacks
+      const cleanName = book.author
+        .split('&')[0]
+        .split(',')[0]
+        .replace(/\.\s+/g, ' ')
+        .trim();
 
-      new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: monthlyLabels,
-          datasets: [{
-            label: 'Reading Days',
-            data: monthlyValues,
-            backgroundColor: barColors,
-            hoverBackgroundColor: hoverColors,
-            borderRadius: 7,
-            borderSkipped: false,
-            maxBarThickness: 36,
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#1C1917',
-              titleFont: { family: '"Playfair Display", serif', size: 14 },
-              bodyFont: { family: '"Inter", sans-serif', size: 12 },
-              padding: 12,
-              cornerRadius: 10,
-              displayColors: false,
-              callbacks: {
-                label: function(context) {
-                  const v = context.raw;
-                  return v === 31 ? `${v} days ★ Perfect Month!` : `${v} reading days`;
-                }
-              }
+      // Step 1: Wikipedia REST API summary thumbnail
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const thumb = data?.thumbnail?.source || null;
+          if (thumb && await testImageLoads(thumb)) {
+            authorCache[slug] = thumb;
+            saveCaches();
+            return thumb;
+          }
+        }
+      } catch (e) {
+        // Continue to Wikipedia MediaWiki Search/PageImages API
+      }
+
+      // Step 2: Wikipedia MediaWiki Search + PageImages API
+      try {
+        const wpSearchUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanName + ' author')}&gsrlimit=1&prop=pageimages&pithumbsize=200&format=json&origin=*`;
+        const wpRes = await fetch(wpSearchUrl);
+        if (wpRes.ok) {
+          const wpData = await wpRes.json();
+          const pages = wpData?.query?.pages ? Object.values(wpData.query.pages) : [];
+          for (const page of pages) {
+            const thumb = page?.thumbnail?.source;
+            if (thumb && await testImageLoads(thumb)) {
+              authorCache[slug] = thumb;
+              saveCaches();
+              return thumb;
             }
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              border: { display: false },
-              ticks: {
-                color: '#78716C',
-                font: { family: '"Inter", sans-serif', size: 11 },
-                maxRotation: 45,
-                minRotation: 0
-              }
-            },
-            y: {
-              beginAtZero: true,
-              max: 34,
-              border: { display: false },
-              grid: {
-                color: '#EFE9E0',
-                drawTicks: false
-              },
-              ticks: {
-                stepSize: 10,
-                color: '#78716C',
-                font: { family: '"Inter", sans-serif', size: 11 },
-                padding: 8
+          }
+        }
+      } catch (e) {
+        // Continue to Open Library Author Search
+      }
+
+      // Step 3: Open Library Author Search + Author Photo endpoint
+      try {
+        const olRes = await fetch(`https://openlibrary.org/search/authors.json?q=${encodeURIComponent(cleanName)}`);
+        if (olRes.ok) {
+          const olData = await olRes.json();
+          const docs = Array.isArray(olData?.docs) ? olData.docs.slice(0, 3) : [];
+          for (const doc of docs) {
+            if (!doc?.key) continue;
+            const olUrl = `https://covers.openlibrary.org/a/olid/${doc.key}-M.jpg?default=false`;
+            if (await testImageLoads(olUrl)) {
+              authorCache[slug] = olUrl;
+              saveCaches();
+              return olUrl;
+            }
+          }
+        }
+      } catch (e) {
+        // Do not cache failures/nulls so future visits can retry
+      }
+
+      return null;
+    }
+
+    // Fetch verified book cover via multi-tier fallback chain:
+    // 1) Open Library direct ISBN cover (primary isbn, then fallbackIsbn)
+    // 2) Google Books Volumes API by ISBN
+    // Only successful image URLs are persisted to cb_v2_covers in localStorage.
+    async function resolveBookCoverUrl(book) {
+      const cacheKey = book.isbn || String(book.id);
+      if (cacheKey in coverCache && coverCache[cacheKey]) {
+        return coverCache[cacheKey];
+      }
+
+      const isbns = [book.isbn, book.fallbackIsbn].filter(Boolean);
+
+      // Step 1: Open Library direct ISBN covers
+      for (const isbn of isbns) {
+        const olUrl = `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-M.jpg?default=false`;
+        if (await testImageLoads(olUrl)) {
+          coverCache[cacheKey] = olUrl;
+          saveCaches();
+          return olUrl;
+        }
+      }
+
+      // Step 2: Google Books API fallback by ISBN
+      for (const isbn of isbns) {
+        try {
+          const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=isbn:${encodeURIComponent(isbn)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const thumb = data?.items?.[0]?.volumeInfo?.imageLinks?.thumbnail;
+            if (thumb) {
+              const secureUrl = thumb.replace(/^http:\/\//i, 'https://');
+              if (await testImageLoads(secureUrl)) {
+                coverCache[cacheKey] = secureUrl;
+                saveCaches();
+                return secureUrl;
               }
             }
           }
+        } catch (e) {
+          // Continue to next ISBN / SVG fallback
+        }
+      }
+
+      return null;
+    }
+
+    function applyImageWithFallback(imgEl, fallbackEl, url) {
+      if (!imgEl || !fallbackEl) return;
+      if (url) {
+        imgEl.onload = () => {
+          imgEl.classList.remove('hidden');
+          fallbackEl.classList.add('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+        };
+        imgEl.src = url;
+      } else {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+      }
+    }
+
+    // Tailored SVG book-cover artwork fallback
+    function renderCustomSvgCover(book) {
+      const s = book.coverStyle || { bg: '#1B4332', fg: '#FAF7F2', accent: '#D97706', label: 'BOOK' };
+      const words = (s.label || book.title).split(/\s+/).slice(0, 3);
+      const line1 = words[0] || '';
+      const line2 = words[1] || '';
+      const line3 = words[2] || '';
+
+      return `
+        <svg viewBox="0 0 84 120" class="w-full h-full block select-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="84" height="120" fill="${s.bg}" />
+          <rect x="0" y="0" width="7" height="120" fill="rgba(0,0,0,0.22)" />
+          <rect x="14" y="14" width="24" height="4" rx="2" fill="${s.accent}" />
+          <text x="14" y="42" fill="${s.fg}" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="11" letter-spacing="0.4">${line1}</text>
+          ${line2 ? `<text x="14" y="56" fill="${s.fg}" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="11" letter-spacing="0.4">${line2}</text>` : ''}
+          ${line3 ? `<text x="14" y="70" fill="${s.fg}" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="11" letter-spacing="0.4">${line3}</text>` : ''}
+          <circle cx="64" cy="96" r="10" fill="${s.accent}" opacity="0.88" />
+          <line x1="14" y1="104" x2="46" y2="104" stroke="${s.fg}" stroke-opacity="0.4" stroke-width="2" />
+        </svg>
+      `;
+    }
+
+    function hydrateCardMedia(list) {
+      list.forEach(book => {
+        const coverImg = document.querySelector(`img[data-cover-id="${book.id}"]`);
+        const coverFb = document.querySelector(`[data-cover-fb="${book.id}"]`);
+        const authorImg = document.querySelector(`img[data-author-id="${book.id}"]`);
+        const authorFb = document.querySelector(`[data-author-fb="${book.id}"]`);
+
+        if (coverImg && coverFb) {
+          resolveBookCoverUrl(book).then(url => applyImageWithFallback(coverImg, coverFb, url));
+        }
+        if (authorImg && authorFb) {
+          resolveAuthorPhotoUrl(book).then(url => applyImageWithFallback(authorImg, authorFb, url));
         }
       });
     }
 
-    // Filter and sort books
     function getFilteredBooks() {
       const q = searchQuery.trim().toLowerCase();
-      let list = booksData.filter(book => {
-        if (activeFilter === 'completed' && book.status !== 'Completed') return false;
-        if (activeFilter === 'other' && book.status === 'Completed') return false;
+      const list = booksData.filter(book => {
+        if (activeFilter !== 'all' && book.filterGroup !== activeFilter) return false;
         if (q) {
           const hay = `${book.title} ${book.author} ${book.note} ${book.status}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -694,156 +1315,18 @@
         return true;
       });
 
-      if (sortBy === 'days') {
+      if (sortBy === 'chrono-latest') {
+        list.sort((a, b) => b.id - a.id);
+      } else if (sortBy === 'days') {
         list.sort((a, b) => b.days - a.days || a.id - b.id);
       } else if (sortBy === 'title') {
         list.sort((a, b) => a.title.localeCompare(b.title));
       } else {
         list.sort((a, b) => a.id - b.id);
       }
-
       return list;
     }
 
-    // Helper: Get author initials (handles co-authors cleanly)
-    function getAuthorInitials(author) {
-      const primary = author.split(/&|,/)[0].trim();
-      const parts = primary.split(/\s+/).filter(Boolean);
-      if (parts.length === 0) return 'AU';
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
-
-    // Helper: Styled fallback HTML for book cover & author avatar
-    function getBookCoverFallbackHTML(book) {
-      const shortTitle = book.title.split(/[:.]/)[0].trim().slice(0, 18);
-      return `<div class="w-full h-full bg-gradient-to-br from-terracotta/85 to-ink flex flex-col items-center justify-center p-1 text-center select-none" title="${book.title}">
-        <span class="text-[7px] leading-[1.1] font-serif font-bold text-parchment line-clamp-3">${shortTitle}</span>
-      </div>`;
-    }
-
-    function getAuthorAvatarFallbackHTML(book) {
-      const initials = getAuthorInitials(book.author);
-      return `<span class="text-[11px] font-serif font-bold text-ink-soft tracking-tight select-none" title="${book.author}">${initials}</span>`;
-    }
-
-    // Fetch book cover from Open Library (ISBN -> Title) with Google Books API fallback
-    async function fetchBookCover(book) {
-      if (coverCache[book.id] !== undefined) return coverCache[book.id];
-
-      const testImage = (url) => new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => (img.naturalWidth > 10 && img.naturalHeight > 10 ? resolve(url) : resolve(null));
-        img.onerror = () => resolve(null);
-        img.src = url;
-      });
-
-      // 1. Try Open Library by ISBN
-      if (book.isbn) {
-        const olIsbnUrl = `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`;
-        const valid = await testImage(olIsbnUrl);
-        if (valid) {
-          coverCache[book.id] = valid;
-          return valid;
-        }
-      }
-
-      // 2. Try Open Library by short title
-      const cleanTitle = book.title.split(/[:.]/)[0].trim();
-      const olTitleUrl = `https://covers.openlibrary.org/b/title/${encodeURIComponent(cleanTitle)}-M.jpg?default=false`;
-      const validTitle = await testImage(olTitleUrl);
-      if (validTitle) {
-        coverCache[book.id] = validTitle;
-        return validTitle;
-      }
-
-      // 3. Fallback to Google Books API
-      try {
-        const primaryAuthor = book.author.split(/&|,/)[0].trim();
-        const q = encodeURIComponent(`intitle:${cleanTitle} inauthor:${primaryAuthor}`);
-        const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${q}&maxResults=1`);
-        if (res.ok) {
-          const data = await res.json();
-          const thumb = data?.items?.[0]?.volumeInfo?.imageLinks?.thumbnail || data?.items?.[0]?.volumeInfo?.imageLinks?.smallThumbnail;
-          if (thumb) {
-            const secureUrl = thumb.replace(/^http:\/\//i, 'https://');
-            coverCache[book.id] = secureUrl;
-            return secureUrl;
-          }
-        }
-      } catch (e) {
-        // Ignore network/CORS errors and use fallback
-      }
-
-      coverCache[book.id] = null;
-      return null;
-    }
-
-    // Fetch author portrait via Wikipedia REST API -> MediaWiki Search API fallback
-    async function fetchAuthorPhoto(book) {
-      const key = book.wikiAuthor || book.author.split(/&|,/)[0].trim();
-      if (authorPhotoCache[key] !== undefined) return authorPhotoCache[key];
-
-      // 1. Primary Wikipedia REST summary endpoint
-      try {
-        const slug = encodeURIComponent(key.replace(/\s+/g, '_'));
-        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${slug}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.thumbnail?.source) {
-            authorPhotoCache[key] = data.thumbnail.source;
-            return data.thumbnail.source;
-          }
-        }
-      } catch (e) {
-        // Proceed to search fallback
-      }
-
-      // 2. Secondary Wikipedia Search API fallback
-      try {
-        const searchTerm = encodeURIComponent(`${book.author.split(/&|,/)[0].trim()} author`);
-        const res = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${searchTerm}&gsrlimit=1&prop=pageimages&pithumbsize=120&format=json&origin=*`);
-        if (res.ok) {
-          const data = await res.json();
-          const pages = data?.query?.pages;
-          if (pages) {
-            const firstPage = Object.values(pages)[0];
-            if (firstPage?.thumbnail?.source) {
-              authorPhotoCache[key] = firstPage.thumbnail.source;
-              return firstPage.thumbnail.source;
-            }
-          }
-        }
-      } catch (e) {
-        // Use initials fallback
-      }
-
-      authorPhotoCache[key] = null;
-      return null;
-    }
-
-    // Hydrate cover & author thumbnails asynchronously for visible cards
-    function hydrateMediaForBooks(list) {
-      list.forEach(book => {
-        fetchBookCover(book).then(url => {
-          if (!url) return;
-          const slot = document.getElementById(`cover-slot-${book.id}`);
-          if (slot) {
-            slot.innerHTML = `<img src="${url}" alt="Cover of ${book.title}" loading="lazy" class="w-full h-full object-cover transition-opacity duration-300" onerror="this.parentElement.innerHTML=getBookCoverFallbackHTML(booksData[${book.id - 1}])" />`;
-          }
-        });
-
-        fetchAuthorPhoto(book).then(url => {
-          if (!url) return;
-          const slot = document.getElementById(`author-slot-${book.id}`);
-          if (slot) {
-            slot.innerHTML = `<img src="${url}" alt="${book.author}" loading="lazy" class="w-full h-full author-avatar-img transition-opacity duration-300" onerror="this.parentElement.innerHTML=getAuthorAvatarFallbackHTML(booksData[${book.id - 1}])" />`;
-          }
-        });
-      });
-    }
-
-    // Render book cards
     function renderBooks() {
       const grid = document.getElementById('booksGrid');
       const empty = document.getElementById('emptyState');
@@ -860,19 +1343,9 @@
 
       empty.classList.add('hidden');
       grid.innerHTML = list.map(book => {
-        const st = getStatusStyle(book.status);
+        const st = getStatusStyle(book);
         const num = String(book.id).padStart(2, '0');
-        const cachedCover = coverCache[book.id];
-        const authorKey = book.wikiAuthor || book.author.split(/&|,/)[0].trim();
-        const cachedAuthor = authorPhotoCache[authorKey];
-
-        const coverInner = cachedCover
-          ? `<img src="${cachedCover}" alt="Cover of ${book.title}" loading="lazy" class="w-full h-full object-cover" />`
-          : getBookCoverFallbackHTML(book);
-
-        const authorInner = cachedAuthor
-          ? `<img src="${cachedAuthor}" alt="${book.author}" loading="lazy" class="w-full h-full author-avatar-img" />`
-          : getAuthorAvatarFallbackHTML(book);
+        const initials = getAuthorInitials(book.author);
 
         return `
           <article
@@ -881,66 +1354,59 @@
             role="button"
             aria-label="Open review for ${book.title}"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBookModal(${book.id});}"
-            class="book-card group cursor-pointer bg-white/95 rounded-2xl border border-borderwarm shadow-editorial hover:shadow-editorial-hover overflow-hidden flex flex-col relative focus:outline-none focus:ring-2 focus:ring-terracotta/40"
+            class="book-card group cursor-pointer bg-white rounded-2xl border border-borderwarm shadow-editorial hover:shadow-editorial-hover overflow-hidden flex flex-col relative focus:outline-none focus:ring-2 focus:ring-forest/35"
           >
-            <!-- Colored Spine Accent Bar -->
             <div class="absolute left-0 top-0 bottom-0 w-1.5 ${st.spine}"></div>
 
             <div class="pl-6 pr-5 py-5 flex flex-col h-full">
-              <!-- Top row: number + status -->
-              <div class="flex items-center justify-between gap-2 mb-3.5">
-                <span class="text-[11px] font-semibold tracking-widest text-ink-muted">#${num}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${st.badge}">
-                  ${st.label}
-                </span>
-              </div>
-
-              <!-- Visual Identity Row: Book Cover Jacket + Title + Author Portrait -->
-              <div class="flex items-start gap-3.5">
-                <!-- Book Cover Icon (38px x 54px) -->
-                <div
-                  id="cover-slot-${book.id}"
-                  class="w-[38px] h-[54px] rounded-[5px] overflow-hidden border border-borderwarm bg-parchment-deep shrink-0 book-cover-frame flex items-center justify-center group-hover:scale-105 transition-transform"
-                  title="Book cover: ${book.title}"
-                >
-                  ${coverInner}
-                </div>
-
-                <!-- Title & Author with Circular Portrait -->
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-serif text-base sm:text-lg font-bold text-ink leading-snug group-hover:text-terracotta transition-colors line-clamp-2">
-                    ${book.title}
-                  </h3>
-                  <div class="mt-2 flex items-center gap-2">
-                    <div
-                      id="author-slot-${book.id}"
-                      class="w-7 h-7 rounded-full overflow-hidden border border-borderwarm bg-parchment-deep shrink-0 flex items-center justify-center shadow-xs"
-                      title="Author: ${book.author}"
-                    >
-                      ${authorInner}
+              <!-- Top row: Book Cover Thumbnail (42x60px) + Author Portrait Avatar (38x38px) + Status Pill -->
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="flex items-end -space-x-2.5 shrink-0">
+                  <div class="w-[42px] h-[60px] rounded-md overflow-hidden border border-borderwarm shadow-xs bg-cream-deep flex items-center justify-center relative z-0">
+                    <img data-cover-id="${book.id}" alt="${book.title} cover" class="w-full h-full object-cover hidden" loading="lazy" />
+                    <div data-cover-fb="${book.id}" class="w-full h-full">
+                      ${renderCustomSvgCover(book)}
                     </div>
-                    <p class="text-xs sm:text-sm text-ink-muted font-medium truncate">${book.author}</p>
+                  </div>
+                  <div class="w-[38px] h-[38px] rounded-full overflow-hidden border-2 border-white shadow-xs bg-amber-soft text-amberwarm flex items-center justify-center relative z-10 shrink-0" title="${book.author}">
+                    <img data-author-id="${book.id}" alt="${book.author}" referrerpolicy="no-referrer" class="w-full h-full object-cover hidden" loading="lazy" />
+                    <span data-author-fb="${book.id}" class="text-[11px] font-bold tracking-tight">${initials}</span>
                   </div>
                 </div>
+
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="text-[11px] font-semibold tracking-widest text-ink-muted">#${num}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${st.badge}">
+                    ${st.label}
+                  </span>
+                </div>
               </div>
 
-              <!-- Meta pills -->
-              <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px] text-ink-soft">
-                <span class="px-2.5 py-1 rounded-lg bg-parchment border border-borderwarm/80 font-medium">
+              <!-- Title & Author -->
+              <div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-ink leading-snug group-hover:text-forest transition-colors">
+                  ${book.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-ink-muted mt-1 font-medium">${book.author}</p>
+              </div>
+
+              <!-- Date Span & Days Spent -->
+              <div class="mt-3.5 flex flex-wrap items-center gap-2 text-[11px] text-ink-soft">
+                <span class="px-2.5 py-1 rounded-lg bg-cream border border-borderwarm/80 font-medium">
                   ${book.dateRange}
                 </span>
-                <span class="px-2.5 py-1 rounded-lg bg-parchment-deep font-semibold text-ink">
+                <span class="px-2.5 py-1 rounded-lg bg-cream-deep font-semibold text-ink">
                   ${book.days} ${book.days === 1 ? 'day' : 'days'}
                 </span>
               </div>
 
-              <!-- Teaser note -->
+              <!-- Candid Review Note Preview -->
               <p class="mt-3.5 text-xs sm:text-sm text-ink-soft leading-relaxed clamp-2 flex-grow">
                 ${book.note}
               </p>
 
-              <!-- Footer action hint -->
-              <div class="mt-4 pt-3 border-t border-borderwarm/60 flex items-center justify-between text-[11px] font-semibold text-terracotta/90">
+              <!-- Card Footer -->
+              <div class="mt-4 pt-3 border-t border-borderwarm/60 flex items-center justify-between text-[11px] font-semibold text-forest">
                 <span>Read full note</span>
                 <span class="group-hover:translate-x-1 transition-transform">→</span>
               </div>
@@ -949,17 +1415,16 @@
         `;
       }).join('');
 
-      // Asynchronously load any uncached book covers & author portraits
-      hydrateMediaForBooks(list);
+      hydrateCardMedia(list);
     }
 
-    // Modal controls
+    // Modal Controls
     function openBookModal(bookId) {
       const book = booksData.find(b => b.id === bookId);
       if (!book) return;
       currentModalBookId = bookId;
 
-      const st = getStatusStyle(book.status);
+      const st = getStatusStyle(book);
       document.getElementById('modalSpine').className = `h-2 w-full ${st.spine}`;
       document.getElementById('modalNumber').textContent = `#${String(book.id).padStart(2, '0')}`;
       const statusEl = document.getElementById('modalStatus');
@@ -972,38 +1437,28 @@
       document.getElementById('modalDays').textContent = `${book.days} ${book.days === 1 ? 'reading day' : 'reading days'}`;
       document.getElementById('modalNote').textContent = book.note;
 
-      // Populate modal cover & author portrait (from cache or async fetch)
-      const modalCoverWrap = document.getElementById('modalCoverWrap');
-      const modalAuthorWrap = document.getElementById('modalAuthorWrap');
-      const authorKey = book.wikiAuthor || book.author.split(/&|,/)[0].trim();
+      const mCoverImg = document.getElementById('modalCoverImg');
+      const mCoverFb = document.getElementById('modalCoverFallback');
+      const mAuthorImg = document.getElementById('modalAuthorImg');
+      const mAuthorFb = document.getElementById('modalAuthorFallback');
 
-      modalCoverWrap.innerHTML = coverCache[book.id]
-        ? `<img src="${coverCache[book.id]}" alt="Cover of ${book.title}" class="w-full h-full object-cover" />`
-        : getBookCoverFallbackHTML(book);
+      mCoverFb.innerHTML = renderCustomSvgCover(book);
+      mAuthorFb.textContent = getAuthorInitials(book.author);
+      mCoverImg.classList.add('hidden');
+      mCoverFb.classList.remove('hidden');
+      mAuthorImg.classList.add('hidden');
+      mAuthorFb.classList.remove('hidden');
 
-      modalAuthorWrap.innerHTML = authorPhotoCache[authorKey]
-        ? `<img src="${authorPhotoCache[authorKey]}" alt="${book.author}" class="w-full h-full author-avatar-img" />`
-        : getAuthorAvatarFallbackHTML(book);
-
-      if (coverCache[book.id] === undefined) {
-        fetchBookCover(book).then(url => {
-          if (url && currentModalBookId === book.id) {
-            modalCoverWrap.innerHTML = `<img src="${url}" alt="Cover of ${book.title}" class="w-full h-full object-cover" />`;
-          }
-        });
-      }
-      if (authorPhotoCache[authorKey] === undefined) {
-        fetchAuthorPhoto(book).then(url => {
-          if (url && currentModalBookId === book.id) {
-            modalAuthorWrap.innerHTML = `<img src="${url}" alt="${book.author}" class="w-full h-full author-avatar-img" />`;
-          }
-        });
-      }
+      resolveBookCoverUrl(book).then(url => {
+        if (currentModalBookId === book.id) applyImageWithFallback(mCoverImg, mCoverFb, url);
+      });
+      resolveAuthorPhotoUrl(book).then(url => {
+        if (currentModalBookId === book.id) applyImageWithFallback(mAuthorImg, mAuthorFb, url);
+      });
 
       const modal = document.getElementById('bookModal');
       const backdrop = document.getElementById('modalBackdrop');
       const panel = document.getElementById('modalPanel');
-
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
@@ -1030,7 +1485,7 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
         document.body.style.overflow = '';
-      }, 240);
+      }, 220);
     }
 
     function navigateModal(direction) {
@@ -1042,49 +1497,79 @@
       openBookModal(list[nextIdx].id);
     }
 
-    // Bind events
-    document.addEventListener('DOMContentLoaded', () => {
-      animateKPIs();
-      initMomentumChart();
-      renderBooks();
+    // Monthly Consistency Bar Chart
+    function renderMomentumChart() {
+      const container = document.getElementById('momentumChartContainer');
+      const labelsContainer = document.getElementById('momentumLabelsContainer');
+      const maxDays = 31;
 
-      // Filter pills
+      const barsHtml = monthlyMomentum.map(item => {
+        const pct = Math.round((item.days / maxDays) * 100);
+        const barColor = item.perfect ? 'bg-forest' : 'bg-amberwarm/85';
+        const badgeText = item.perfect ? `${item.days} ★` : `${item.days}`;
+        const badgeColor = item.perfect ? 'text-forest font-bold' : 'text-ink-soft font-semibold';
+
+        return `
+          <div class="chart-col flex-1 h-full flex flex-col justify-end items-center group relative">
+            <span class="text-[11px] ${badgeColor} mb-1.5 transition-transform group-hover:-translate-y-0.5">${badgeText}</span>
+            <div
+              class="chart-bar w-full max-w-[30px] rounded-t-lg ${barColor} shadow-xs cursor-pointer relative"
+              style="height: ${pct}%;"
+              title="${item.label}: ${item.days} reading days${item.perfect ? ' (Perfect 31/31 month!)' : ''}"
+            >
+              <div class="opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 bg-ink text-cream text-[10px] font-medium px-2 py-1 rounded-md whitespace-nowrap shadow-md z-20">
+                ${item.label}: ${item.days}d${item.perfect ? ' · 31/31' : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.insertAdjacentHTML('beforeend', barsHtml);
+
+      labelsContainer.innerHTML = monthlyMomentum.map(item => `
+        <div class="flex-1 text-center text-[10px] sm:text-[11px] ${item.perfect ? 'text-forest font-bold' : 'text-ink-muted font-medium'}">
+          ${item.label}
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBooks();
+      renderMomentumChart();
+
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.filter-btn').forEach(b => {
-            b.classList.remove('bg-ink', 'text-parchment', 'shadow-sm');
-            b.classList.add('bg-parchment-deep', 'text-ink-soft');
+            b.classList.remove('bg-ink', 'text-cream', 'shadow-xs');
+            b.classList.add('bg-cream-deep', 'text-ink-soft');
           });
-          btn.classList.remove('bg-parchment-deep', 'text-ink-soft');
-          btn.classList.add('bg-ink', 'text-parchment', 'shadow-sm');
+          btn.classList.remove('bg-cream-deep', 'text-ink-soft');
+          btn.classList.add('bg-ink', 'text-cream', 'shadow-xs');
           activeFilter = btn.dataset.filter;
           renderBooks();
         });
       });
 
-      // Search input
       document.getElementById('searchInput').addEventListener('input', e => {
         searchQuery = e.target.value;
         renderBooks();
       });
 
-      // Sort dropdown
       document.getElementById('sortSelect').addEventListener('change', e => {
         sortBy = e.target.value;
         renderBooks();
       });
 
-      // Reset button
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
         searchQuery = '';
         activeFilter = 'all';
-        sortBy = 'chrono';
+        sortBy = 'chrono-first';
         document.getElementById('searchInput').value = '';
-        document.getElementById('sortSelect').value = 'chrono';
+        document.getElementById('sortSelect').value = 'chrono-first';
         document.querySelector('.filter-btn[data-filter="all"]').click();
       });
 
-      // Modal close & nav
       document.getElementById('closeModalBtn').addEventListener('click', closeBookModal);
       document.getElementById('modalBackdrop').addEventListener('click', closeBookModal);
       document.getElementById('prevBookBtn').addEventListener('click', () => navigateModal(-1));
@@ -1097,18 +1582,6 @@
         if (e.key === 'ArrowLeft') navigateModal(-1);
         if (e.key === 'ArrowRight') navigateModal(1);
       });
-
-      // Scroll reveal observer
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
   </script>
 </body>
